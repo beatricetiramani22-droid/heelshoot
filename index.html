@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>HEELSHOOT | The Unfiltered Side of Wrestling</title>
+<meta name="description" content="HEELSHOOT: news, risultati e approfondimenti sul wrestling internazionale e italiano.">
+<style>
+:root {
+  --bg:#101010; --panel:#191919; --red:#e3222b;
+  --white:#f5f5f5; --muted:#999; --line:#303030;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at 0% 45%, rgba(25,75,155,.32), transparent 42%),
+    radial-gradient(ellipse at 100% 45%, rgba(190,25,40,.30), transparent 42%),
+    #17191e;
+  background-attachment: fixed;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+a {color:inherit;text-decoration:none}
+header {border-bottom:1px solid var(--line);background:#111}
+.top {max-width:1180px;margin:auto;padding:23px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo {font-size:38px;font-weight:1000;letter-spacing:-2px}
+.logo span {color:var(--red)}
+.tagline {font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+nav {display:flex;gap:24px;flex-wrap:wrap;padding:0 22px 18px;max-width:1180px;margin:auto}
+nav a {font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+nav a:hover,.active {color:var(--red)}
+.hero {max-width:1180px;margin:35px auto;padding:0 22px}
+.hero-box {
+  background:linear-gradient(110deg,rgba(20,35,60,.88),rgba(25,26,30,.94) 50%,rgba(65,20,27,.88));
+  border:1px solid #41434b;
+  padding:55px 45px;
+  min-height:290px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:0 12px 45px rgba(0,0,0,.25);
+}
+.kicker {color:var(--red);font-size:11px;font-weight:bold;letter-spacing:3px}
+h1 {font-size:clamp(38px,7vw,72px);line-height:.98;letter-spacing:-3px;margin:17px 0}
+.hero p {color:#bbb;max-width:540px;line-height:1.7}
+.section {max-width:1180px;margin:48px auto;padding:0 22px}
+.section-head {display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--red);padding-bottom:13px;margin-bottom:22px}
+.section-head h2 {font-size:19px;letter-spacing:1px;margin:0;text-transform:uppercase}
+.section-head span {font-size:10px;color:var(--muted);letter-spacing:2px}
+.grid {display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card {background:var(--panel);border:1px solid var(--line);padding:22px;min-height:145px;transition:.2s}
+.card:hover {border-color:var(--red);transform:translateY(-3px)}
+.card small {color:var(--red);font-weight:bold;letter-spacing:2px}
+.card h3 {font-size:19px;margin:14px 0 8px}
+.card p {font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.federations {display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.federation {background:#191919;border:1px solid var(--line);padding:23px 12px;text-align:center;font-weight:900;font-size:20px}
+.federation:hover {border-color:var(--red);color:var(--red)}
+.federation small {display:block;font-size:10px;color:var(--muted);font-weight:normal;margin-top:8px}
+.notice {border-left:3px solid var(--red);background:#191919;padding:20px;color:#bbb;line-height:1.7;font-size:13px}
+footer {margin-top:65px;border-top:1px solid var(--line);padding:30px 22px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:1px}
+footer strong {color:var(--white)}
+@media(max-width:750px) {
+ .top {align-items:flex-start;flex-direction:column}
+ nav {gap:16px}
+ .hero-box {padding:35px 24px}
+ .grid {grid-template-columns:1fr}
+ .federations {grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div>
+   <a class="logo" href="#">HEEL<span>SHOOT</span></a>
+   <div class="tagline">THE UNFILTERED SIDE OF WRESTLING</div>
+  </div>
+ </div>
+ <nav>
+  <a class="active" href="#home">Home</a>
+  <a href="#news">News</a>
+  <a href="#wwe">WWE</a>
+  <a href="#aew">AEW</a>
+  <a href="#aaa">AAA</a>
+  <a href="#njpw">NJPW</a>
+  <a href="#rumors">Rumors</a>
+  <a href="#risultati">Risultati</a>
+  <a href="#calendario">Calendario</a>
+ </nav>
+</header>
+
+<main id="home">
+ <section class="hero">
+  <div class="hero-box">
+   <div class="kicker">WRESTLING. SENZA FILTRI.</div>
+   <h1>THE UNFILTERED<br>SIDE OF WRESTLING.</h1>
+   <p>Il mondo del wrestling raccontato senza compromessi. News, risultati, rumors e approfondimenti dal ring internazionale e italiano.</p>
+  </div>
+ </section>
+
+ <section class="section" id="news">
+  <div class="section-head"><h2>Ultime notizie</h2><span>HEELSHOOT NEWSROOM</span></div>
+  <div class="notice">Le notizie saranno visualizzate qui dopo la connessione al database e la verifica editoriale. Le indiscrezioni saranno sempre distinte dalle notizie confermate.</div>
+ </section>
+
+ <section class="section" id="wwe">
+  <div class="section-head"><h2>Le federazioni</h2><span>INSIDE THE RING</span></div>
+  <div class="federations">
+   <a class="federation" href="#wwe">WWE<small>RAW · SMACKDOWN</small></a>
+   <a class="federation" href="#nxt">NXT<small>WWE DEVELOPMENT</small></a>
+   <a class="federation" href="#aew">AEW<small>ALL ELITE WRESTLING</small></a>
+   <a class="federation" href="#aaa">AAA<small>LUCHA LIBRE</small></a>
+   <a class="federation" href="#njpw">NJPW<small>NEW JAPAN</small></a>
+  </div>
+ </section>
+
+ <section class="section" id="rumors">
+  <div class="section-head"><h2>Rumors & indiscrezioni</h2><span>DA VERIFICARE</span></div>
+  <div class="notice">Uno spazio dedicato alle indiscrezioni, sempre identificate chiaramente e mai presentate come notizie confermate.</div>
+ </section>
+
+ <section class="section" id="risultati">
+  <div class="section-head"><h2>Risultati</h2><span>IN THE RECORD BOOKS</span></div>
+  <div class="grid">
+   <div class="card"><small>RISULTATI</small><h3>Risultati degli show</h3><p>Risultati e momenti principali degli eventi di wrestling.</p></div>
+   <div class="card" id="calendario"><small>CALENDARIO</small><h3>Prossimi eventi</h3><p>Gli appuntamenti da non perdere nel mondo del wrestling.</p></div>
+   <div class="card"><small>ITALIA</small><h3>Wrestling italiano</h3><p>Federazioni, atleti ed eventi della scena italiana.</p></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <strong>HEELSHOOT</strong><br><br>
+ THE UNFILTERED SIDE OF WRESTLING.<br><br>
+ © 2026 HEELSHOOT · Tutti i diritti riservati.
+</footer>
+</body>
+</html>
