@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>HEELSHOOT | Atleti</title>
+<style>
+:root {
+  --bg:#101010;
+  --panel:#191919;
+  --red:#e3222b;
+  --white:#f5f5f5;
+  --muted:#999;
+  --line:#303030;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at left center,rgba(15,95,255,.55),transparent 60%),
+    radial-gradient(ellipse at right center,rgba(255,20,45,.55),transparent 60%),
+    #17191e;
+  background-attachment:fixed;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+a {color:inherit;text-decoration:none}
+header {background:#111;border-bottom:1px solid var(--line)}
+.top {
+  max-width:1180px;margin:auto;padding:23px 22px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo {font-size:38px;font-weight:1000;letter-spacing:-2px}
+.logo span {color:var(--red)}
+.tagline {font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+.back {font-size:12px;font-weight:bold;text-transform:uppercase}
+.back:hover {color:var(--red)}
+main {max-width:1180px;margin:40px auto;padding:0 22px}
+.intro {
+  padding:45px;
+  background:linear-gradient(110deg,rgba(20,35,60,.9),rgba(25,26,30,.95) 50%,rgba(65,20,27,.9));
+  border:1px solid #41434b;
+}
+.kicker {color:var(--red);font-size:11px;font-weight:bold;letter-spacing:3px}
+h1 {font-size:clamp(38px,7vw,68px);margin:15px 0}
+.intro p {color:#bbb;line-height:1.7}
+.federation-nav {
+  display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 45px;
+}
+.federation-nav a {
+  background:#191919;border:1px solid var(--line);
+  padding:13px 20px;font-size:12px;font-weight:bold;
+}
+.federation-nav a:hover {border-color:var(--red);color:var(--red)}
+section {margin:45px 0}
+.section-head {
+  border-bottom:2px solid var(--red);
+  padding-bottom:13px;margin-bottom:22px;
+}
+.section-head h2 {font-size:22px;margin:0}
+.section-head p {font-size:11px;color:var(--muted);letter-spacing:1px}
+.roster-empty {
+  background:#191919;border:1px solid var(--line);
+  padding:25px;color:#aaa;font-size:13px;line-height:1.7;
+}
+footer {
+  margin-top:65px;border-top:1px solid var(--line);
+  padding:30px 22px;text-align:center;
+  color:var(--muted);font-size:11px;letter-spacing:1px;
+}
+footer strong {color:white}
+@media(max-width:600px) {
+  .top {align-items:flex-start;gap:20px;flex-direction:column}
+  .intro {padding:28px 22px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <a class="logo" href="index.html">HEEL<span>SHOOT</span></a>
+      <div class="tagline">THE UNFILTERED SIDE OF WRESTLING</div>
+    </div>
+    <a class="back" href="index.html">← Torna alla Home</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <div class="kicker">INSIDE THE RING</div>
+    <h1>THE ROSTER.</h1>
+    <p>Volti, nomi e profili dei wrestler attivi nel panorama internazionale.</p>
+  </div>
+
+  <nav class="federation-nav">
+    <a href="#wwe">WWE</a>
+    <a href="#nxt">NXT · WWE</a>
+    <a href="#aew">AEW</a>
+    <a href="#aaa">AAA</a>
+    <a href="#njpw">NJPW</a>
+  </nav>
+
+  <section id="wwe">
+    <div class="section-head">
+      <h2>WWE</h2>
+      <p>RAW · SMACKDOWN</p>
+    </div>
+    <div class="roster-empty">Roster WWE: schede degli atleti attivi in preparazione.</div>
+  </section>
+
+  <section id="nxt">
+    <div class="section-head">
+      <h2>NXT</h2>
+      <p>WWE</p>
+    </div>
+    <div class="roster-empty">Roster NXT: schede degli atleti attivi in preparazione.</div>
+  </section>
+
+  <section id="aew">
+    <div class="section-head">
+      <h2>AEW</h2>
+      <p>ALL ELITE WRESTLING</p>
+    </div>
+    <div class="roster-empty">Roster AEW: schede degli atleti attivi in preparazione.</div>
+  </section>
+
+  <section id="aaa">
+    <div class="section-head">
+      <h2>AAA</h2>
+      <p>LUCHA LIBRE</p>
+    </div>
+    <div class="roster-empty">Roster AAA: schede degli atleti attivi in preparazione.</div>
+  </section>
+
+  <section id="njpw">
+    <div class="section-head">
+      <h2>NJPW</h2>
+      <p>NEW JAPAN PRO-WRESTLING</p>
+    </div>
+    <div class="roster-empty">Roster NJPW: schede degli atleti attivi in preparazione.</div>
+  </section>
+</main>
+
+<footer>
+  <strong>HEELSHOOT</strong><br><br>
+  THE UNFILTERED SIDE OF WRESTLING.<br><br>
+  © 2026 HEELSHOOT · Tutti i diritti riservati.
+</footer>
+</body>
+</html>
