@@ -434,7 +434,7 @@ const rawRoster = [
  ["Raquel Rodriguez","active","2026/11/RAQUEL_07272026sb_0032_notitle_Profile.png"],
   ["Rayo Americano","active","2025/10/rayo_profile.png"],
  ["Rey Mysterio","active","all/2025/02/Rey_Mysterio_Profile--4fedfa691c9ac3c8938c953a1fb0a8bd.png"],,
- ["Roman Reigns","active","2026/05/Roman_Reigns_PROFILE.png"],
+ ["Roman Reigns","active","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL01F0gP71yyScXpHGqF89Jz9CWawkHOzdTs1Qq4PRFw&s=10"],
   ["Roxanne Perez","active","2026/08/Roxanne_Perez_PROFILE.png"],
   ["Royce Keys","active","2026/12/roycekeys_PROFILE.png"],
   ["Rusev","active","all/2025/04/Rusev_04212025rf_098_Profile--86d07e43e6fa49c789ee40bb7ec05827.png"],
@@ -488,7 +488,7 @@ function renderRoster(roster,containerId) {
       const img = document.createElement("img");
 
       img.className = "wrestler-photo";
-      img.src = wweImage + photo;
+      img.src = photo.startsWith("https://") ? photo : wweImage + photo;
       img.alt = name;
       img.loading = "lazy";
 
