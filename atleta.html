@@ -340,7 +340,42 @@ footer {
 </footer>
 
 <script>
+const SUPABASE_URL =
+  "https://paeulvtihqowfmwvcbpj.supabase.co";
 
+const SUPABASE_KEY =
+  "sb_publishable_TolE5lXeJSMlWEpxo6WhGQ_lAf0IrAx"
+
+async function loadSeasonStats(athleteId) {
+  const year = new Date().getFullYear();
+
+  const url = new URL(
+    SUPABASE_URL + "/rest/v1/athlete_season_stats"
+  );
+
+  url.searchParams.set("athlete_slug", "eq." + athleteId);
+  url.searchParams.set("season_year", "eq." + year);
+  url.searchParams.set("select", "wins,losses,updated_at,source_url");
+
+  const response = await fetch(url, {
+    headers: {
+      apikey: SUPABASE_KEY
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error("Statistiche non disponibili");
+  }
+
+  const data = await response.json();
+
+  return {
+    year,
+    wins: data[0]?.wins ?? null,
+    losses: data[0]?.losses ?? null,
+    updatedAt: data[0]?.updated_at ?? null
+  };
+}
 const athletes = {
 
   "bron-breakker": {
@@ -543,6 +578,27 @@ if(!athlete) {
         </div>
       `).join("")}
     </section>
+    <section class="section">
+  <h2>Bilancio stagionale ${new Date().getFullYear()}</h2>
+
+  <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+
+    <div class="stat">
+      <strong class="wins" id="season-wins">—</strong>
+      <small>Vittorie</small>
+    </div>
+
+    <div class="stat">
+      <strong class="losses" id="season-losses">—</strong>
+      <small>Sconfitte</small>
+    </div>
+
+  </div>
+
+  <p class="note" id="season-note">
+    Caricamento statistiche...
+  </p>
+</section>
 
     <section class="section">
       <h2>Statistiche di carriera</h2>
@@ -580,7 +636,26 @@ if(!athlete) {
 
   `;
 }
+if (athlete) {
+  loadSeasonStats(athleteId)
+    .then(stats => {
+      document.getElementById("season-wins").textContent =
+        stats.wins ?? "—";
 
+      document.getElementById("season-losses").textContent =
+        stats.losses ?? "—";
+
+      document.getElementById("season-note").textContent =
+        stats.updatedAt
+          ? "Ultimo aggiornamento: " +
+            new Date(stats.updatedAt).toLocaleDateString("it-IT")
+          : "Statistiche non ancora disponibili.";
+    })
+    .catch(() => {
+      document.getElementById("season-note").textContent =
+        "Statistiche temporaneamente non disponibili.";
+    });
+}
 </script>
 
 </body>
