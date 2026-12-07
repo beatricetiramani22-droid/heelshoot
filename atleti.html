@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101010">
 <title>HEELSHOOT | Atleti</title>
+
 <style>
 :root {
   --bg:#101010;
@@ -15,7 +16,9 @@
   --muted:#999;
   --line:#303030;
 }
+
 * {box-sizing:border-box}
+
 body {
   margin:0;
   background:
@@ -26,71 +29,138 @@ body {
   color:var(--white);
   font-family:Arial,Helvetica,sans-serif;
 }
-a {color:inherit;text-decoration:none}
-header {background:#111;border-bottom:1px solid var(--line)}
-.top {
-  max-width:1180px;margin:auto;padding:23px 22px;
-  display:flex;align-items:center;justify-content:space-between;
+
+a {
+  color:inherit;
+  text-decoration:none;
 }
-.logo {font-size:38px;font-weight:1000;letter-spacing:-2px}
+
+header {
+  background:#111;
+  border-bottom:1px solid var(--line);
+}
+
+.top {
+  max-width:1180px;
+  margin:auto;
+  padding:23px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo {
+  font-size:38px;
+  font-weight:1000;
+  letter-spacing:-2px;
+}
+
 .logo span {color:var(--red)}
-.tagline {font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
-.back {font-size:12px;font-weight:bold;text-transform:uppercase}
+
+.tagline {
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.back {
+  font-size:12px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
 .back:hover {color:var(--red)}
-main {max-width:1180px;margin:40px auto;padding:0 22px}
+
+main {
+  max-width:1180px;
+  margin:40px auto;
+  padding:0 22px;
+}
+
 .intro {
   padding:45px;
-  background:linear-gradient(110deg,rgba(20,35,60,.9),rgba(25,26,30,.95) 50%,rgba(65,20,27,.9));
+  background:linear-gradient(110deg,
+    rgba(20,35,60,.9),
+    rgba(25,26,30,.95) 50%,
+    rgba(65,20,27,.9));
   border:1px solid #41434b;
 }
-.kicker {color:var(--red);font-size:11px;font-weight:bold;letter-spacing:3px}
-h1 {font-size:clamp(38px,7vw,68px);margin:15px 0}
-.intro p {color:#bbb;line-height:1.7}
+
+.kicker {
+  color:var(--red);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+
+h1 {
+  font-size:clamp(38px,7vw,68px);
+  margin:15px 0;
+}
+
+.intro p {
+  color:#bbb;
+  line-height:1.7;
+}
+
 .federation-nav {
-  display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 45px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:30px 0 45px;
 }
+
 .federation-nav a {
-  background:#191919;border:1px solid var(--line);
-  padding:13px 20px;font-size:12px;font-weight:bold;
+  background:#191919;
+  border:1px solid var(--line);
+  padding:13px 20px;
+  font-size:12px;
+  font-weight:bold;
 }
-.federation-nav a:hover {border-color:var(--red);color:var(--red)}
+
+.federation-nav a:hover {
+  border-color:var(--red);
+  color:var(--red);
+}
+
 section {margin:45px 0}
+
 .section-head {
   border-bottom:2px solid var(--red);
-  padding-bottom:13px;margin-bottom:22px;
+  padding-bottom:13px;
+  margin-bottom:22px;
 }
-.section-head h2 {font-size:22px;margin:0}
-.section-head p {font-size:11px;color:var(--muted);letter-spacing:1px}
-.roster-empty {
-  background:#191919;border:1px solid var(--line);
-  padding:25px;color:#aaa;font-size:13px;line-height:1.7;
+
+.section-head h2 {
+  font-size:22px;
+  margin:0;
 }
-footer {
-  margin-top:65px;border-top:1px solid var(--line);
-  padding:30px 22px;text-align:center;
-  color:var(--muted);font-size:11px;letter-spacing:1px;
+
+.section-head p {
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:1px;
 }
-footer strong {color:white}
-@media(max-width:600px) {
-  .top {align-items:flex-start;gap:20px;flex-direction:column}
-  .intro {padding:28px 22px}
-}
-  
+
 .roster-grid {
   display:grid;
-  grid-template-columns:repeat(6,1fr);
+  grid-template-columns:repeat(6,minmax(0,1fr));
   gap:12px;
 }
+
 .wrestler-card {
   background:#191919;
   border:1px solid #303030;
   overflow:hidden;
   transition:.2s;
 }
+
 .wrestler-card:hover {
   border-color:#e3222b;
   transform:translateY(-4px);
 }
+
 .wrestler-photo {
   width:100%;
   aspect-ratio:1/1;
@@ -99,13 +169,28 @@ footer strong {color:white}
   display:block;
   background:#252525;
 }
+
+.photo-missing {
+  width:100%;
+  aspect-ratio:1/1;
+  background:#252525;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#888;
+  font-size:11px;
+  text-align:center;
+}
+
 .wrestler-info {
   padding:9px;
 }
+
 .wrestler-info h3 {
   margin:0 0 8px;
   font-size:13px;
 }
+
 .wrestler-status {
   display:inline-block;
   padding:6px 10px;
@@ -114,39 +199,96 @@ footer strong {color:white}
   text-transform:uppercase;
   letter-spacing:1px;
 }
+
 .status-active {
   background:#153d29;
   color:#65df9b;
 }
+
 .status-injured {
   background:#4a3214;
   color:#ffc36a;
 }
-@media(max-width:850px) {
-  .roster-grid {grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:600px) {
-  .roster-grid {grid-template-columns:repeat(2,1fr)}
+
+.status-inactive {
+  background:#333333;
+  color:#bcbcbc;
 }
 
+.roster-empty {
+  background:#191919;
+  border:1px solid var(--line);
+  padding:25px;
+  color:#aaa;
+  font-size:13px;
+  line-height:1.7;
+}
+
+footer {
+  margin-top:65px;
+  border-top:1px solid var(--line);
+  padding:30px 22px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+footer strong {color:white}
+
+@media(max-width:850px) {
+  .roster-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px) {
+  .top {
+    align-items:flex-start;
+    gap:20px;
+    flex-direction:column;
+  }
+
+  .intro {
+    padding:28px 22px;
+  }
+
+  .roster-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="top">
     <div>
-      <a class="logo" href="index.html">HEEL<span>SHOOT</span></a>
-      <div class="tagline">THE UNFILTERED SIDE OF WRESTLING</div>
+      <a class="logo" href="index.html">
+        HEEL<span>SHOOT</span>
+      </a>
+
+      <div class="tagline">
+        THE UNFILTERED SIDE OF WRESTLING
+      </div>
     </div>
-    <a class="back" href="index.html">← Torna alla Home</a>
+
+    <a class="back" href="index.html">
+      ← Torna alla Home
+    </a>
   </div>
 </header>
 
 <main>
+
   <div class="intro">
     <div class="kicker">INSIDE THE RING</div>
     <h1>THE ROSTER.</h1>
-    <p>Volti, nomi e profili dei wrestler attivi nel panorama internazionale.</p>
+    <p>
+      Volti, nomi e profili dei wrestler
+      del panorama internazionale.
+    </p>
   </div>
 
   <nav class="federation-nav">
@@ -158,105 +300,35 @@ footer strong {color:white}
   </nav>
 
   <section id="wwe">
+
     <div class="section-head">
       <h2>WWE</h2>
-      <p>RAW · SMACKDOWN</p>
+      <p>RAW · SMACKDOWN · NXT</p>
     </div>
-<div class="section-head" style="margin-top:25px">
-  <h2>RAW</h2>
-</div>
 
-<div class="roster-grid" id="raw-roster">
-
-
-  <article class="wrestler-card">
-    <img class="wrestler-photo"
-      src="https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/Akira_Tozawa_PROFILE.png"
-      alt="Akira Tozawa">
-    <div class="wrestler-info">
-      <h3>Akira Tozawa</h3>
-      <span class="wrestler-status status-active">Attivo</span>
-    </div>
-  </article>
-
-  <article class="wrestler-card">
-    <img class="wrestler-photo"
-      src="https://www.wwe.com/f/styles/talent_champion_lg/public/2026/01/Austen_Theory_profile.png"
-      alt="Austin Theory">
-    <div class="wrestler-info">
-      <h3>Austin Theory</h3>
-      <span class="wrestler-status status-active">Attivo</span>
-    </div>
-  </article>
-
-
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Big Cass</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Bravo Americano</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Bron Breakker</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Bronco Nima</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Carmelo Hayes</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Chad Gable</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Cruz Del Toro</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Cruz Montana</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Dominik Mysterio</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Dragon Lee</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>El Grande Americano</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Ethan Page</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Jacob Fatu</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>JD McDonagh</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Je'Von Evans</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Jey Uso</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Jimmy Uso</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Joaquin Wilde</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Joe Hendry</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>LA Knight</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Logan Paul</h3><span class="wrestler-status status-injured">Infortunato</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Lucien Price</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Oba Femi</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Otis</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Penta</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Pete Dunne</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Rayo Americano</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Rey Mysterio</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Roman Reigns</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Royce Keys</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Rusev</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Seth Rollins</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Solo Sikoa</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Tyler Bate</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Bayley</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Becky Lynch</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Brie Bella</h3><span class="wrestler-status status-injured">Infortunato</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Charlotte Flair</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Ivy Nile</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>IYO SKY</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Jaida Parker</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Liv Morgan</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Lola Vice</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Lyra Valkyria</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Maxxine Dupri</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Nattie</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Raquel Rodriguez</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Roxanne Perez</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Sol Ruca</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Stephanie Vaquer</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-  <article class="wrestler-card"><div class="wrestler-info"><h3>Tatum Paxley</h3><span class="wrestler-status status-active">Attivo</span></div></article>
-</div>
-
-
-<div class="section-head" style="margin-top:30px">
-  <h2>SMACKDOWN</h2>
-</div>
-<div class="roster-grid" id="smackdown-roster"></div>
-  </section>
-
-  <section id="nxt">
     <div class="section-head">
-      <h2>NXT</h2>
-      <p>WWE</p>
+      <h2>RAW</h2>
     </div>
-    <div class="roster-empty">Roster NXT: schede degli atleti attivi in preparazione.</div>
+
+    <div class="roster-grid" id="raw-roster"></div>
+
+    <div class="section-head" style="margin-top:30px">
+      <h2>SMACKDOWN</h2>
+    </div>
+
+    <div class="roster-grid" id="smackdown-roster"></div>
+
+    <section id="nxt">
+      <div class="section-head">
+        <h2>NXT</h2>
+        <p>WWE</p>
+      </div>
+
+      <div class="roster-empty">
+        Roster NXT in preparazione.
+      </div>
+    </section>
+
   </section>
 
   <section id="aew">
@@ -264,7 +336,10 @@ footer strong {color:white}
       <h2>AEW</h2>
       <p>ALL ELITE WRESTLING</p>
     </div>
-    <div class="roster-empty">Roster AEW: schede degli atleti attivi in preparazione.</div>
+
+    <div class="roster-empty">
+      Roster AEW in preparazione.
+    </div>
   </section>
 
   <section id="aaa">
@@ -272,7 +347,10 @@ footer strong {color:white}
       <h2>AAA</h2>
       <p>LUCHA LIBRE</p>
     </div>
-    <div class="roster-empty">Roster AAA: schede degli atleti attivi in preparazione.</div>
+
+    <div class="roster-empty">
+      Roster AAA in preparazione.
+    </div>
   </section>
 
   <section id="njpw">
@@ -280,14 +358,179 @@ footer strong {color:white}
       <h2>NJPW</h2>
       <p>NEW JAPAN PRO-WRESTLING</p>
     </div>
-    <div class="roster-empty">Roster NJPW: schede degli atleti attivi in preparazione.</div>
+
+    <div class="roster-empty">
+      Roster NJPW in preparazione.
+    </div>
   </section>
+
 </main>
 
 <footer>
-  <strong>HEELSHOOT</strong><br><br>
-  THE UNFILTERED SIDE OF WRESTLING.<br><br>
+  <strong>HEELSHOOT</strong>
+  <br><br>
+  THE UNFILTERED SIDE OF WRESTLING.
+  <br><br>
   © 2026 HEELSHOOT · Tutti i diritti riservati.
 </footer>
+
+<script>
+
+const wweImage =
+  "https://www.wwe.com/f/styles/talent_champion_lg/public/";
+
+const rawRoster = [
+
+  ["Akira Tozawa","active","2026/07/Akira_Tozawa_PROFILE.png"],
+
+  ["Angelo Dawkins","injured","2026/07/PROFITS_05042026RW_5024_Profile.png"],
+
+  ["Asuka","inactive","2026/02/Asuka_PROFILE.png"],
+
+  ["Austin Theory","active","2026/01/Austen_Theory_profile.png"],
+
+  ["Bayley","active","2025/11/Bayley_PROFILE.png"],
+
+  ["Becky Lynch","active","2026/07/BeckyLynch_05232026_CN_00288_PROFILE.png"],
+
+  ["Big Cass","active","2026/08/Big_Cass_PROFILE.png"],
+
+  ["Bravo Americano","active","2026/02/Los_Americanos_PROFILE.png"],
+
+  ["Brie Bella","injured"],
+
+  ["Bron Breakker","active","2026/11/Bron_Breakker_Profile.png"],
+
+  ["Bronco Nima","active","2026/12/bronco_PROFILE.png"],
+
+  ["Carmelo Hayes","active"],
+  ["Chad Gable","active"],
+  ["Charlotte Flair","active"],
+  ["Cruz Del Toro","active"],
+  ["Cruz Montana","active"],
+  ["Dominik Mysterio","active"],
+  ["Dragon Lee","active"],
+  ["El Grande Americano","active"],
+  ["Ethan Page","active"],
+  ["Ivy Nile","active"],
+  ["IYO SKY","active"],
+  ["Jacob Fatu","active"],
+  ["Jaida Parker","active"],
+  ["JD McDonagh","active"],
+  ["Je'Von Evans","active"],
+  ["Jey Uso","active"],
+  ["Jimmy Uso","active"],
+  ["Joaquin Wilde","active"],
+  ["Joe Hendry","active"],
+  ["LA Knight","active"],
+  ["Liv Morgan","active"],
+  ["Logan Paul","injured"],
+  ["Lola Vice","active"],
+  ["Lucien Price","active"],
+  ["Lyra Valkyria","active"],
+  ["Maxxine Dupri","active"],
+  ["Montez Ford","injured"],
+  ["Nattie","active"],
+  ["Oba Femi","active"],
+  ["Otis","active"],
+  ["Penta","active"],
+  ["Pete Dunne","active"],
+  ["Raquel Rodriguez","active"],
+  ["Rayo Americano","active"],
+  ["Rey Mysterio","active"],
+  ["Roman Reigns","active"],
+  ["Roxanne Perez","active"],
+  ["Royce Keys","active"],
+  ["Rusev","active"],
+  ["Seth Rollins","active"],
+  ["Sol Ruca","active"],
+  ["Solo Sikoa","active"],
+  ["Stephanie Vaquer","active"],
+  ["Tatum Paxley","active"],
+  ["Tyler Bate","active"]
+
+];
+
+const smackdownRoster = [
+
+  ["Alexa Bliss","injured"]
+
+];
+
+const statusLabels = {
+  active:"Attivo",
+  injured:"Infortunato",
+  inactive:"Inattivo"
+};
+
+function renderRoster(roster,containerId) {
+
+  const container =
+    document.getElementById(containerId);
+
+  container.innerHTML = "";
+
+  roster.sort((a,b) =>
+    a[0].localeCompare(b[0])
+  );
+
+  roster.forEach(([name,status,photo]) => {
+
+    const card = document.createElement("article");
+    card.className = "wrestler-card";
+
+    function missingPhoto() {
+      const placeholder = document.createElement("div");
+      placeholder.className = "photo-missing";
+      placeholder.textContent = "Foto non disponibile";
+      return placeholder;
+    }
+
+    if(photo) {
+
+      const img = document.createElement("img");
+
+      img.className = "wrestler-photo";
+      img.src = wweImage + photo;
+      img.alt = name;
+      img.loading = "lazy";
+
+      img.onerror = function() {
+        img.replaceWith(missingPhoto());
+      };
+
+      card.appendChild(img);
+
+    } else {
+
+      card.appendChild(missingPhoto());
+
+    }
+
+    const info = document.createElement("div");
+    info.className = "wrestler-info";
+
+    const title = document.createElement("h3");
+    title.textContent = name;
+
+    const label = document.createElement("span");
+    label.className = "wrestler-status status-" + status;
+    label.textContent = statusLabels[status];
+
+    info.appendChild(title);
+    info.appendChild(label);
+
+    card.appendChild(info);
+    container.appendChild(card);
+
+  });
+
+}
+
+renderRoster(rawRoster,"raw-roster");
+renderRoster(smackdownRoster,"smackdown-roster");
+
+</script>
+
 </body>
 </html>
