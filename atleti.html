@@ -474,6 +474,12 @@ function renderRoster(roster,containerId) {
 
     const card = document.createElement("article");
     card.className = "wrestler-card";
+    if (name === "Bron Breakker") {
+  card.style.cursor = "pointer";
+  card.addEventListener("click", () => {
+    window.location.href = "atleta.html?id=bron-breakker";
+  });
+}
 
     function missingPhoto() {
       const placeholder = document.createElement("div");
