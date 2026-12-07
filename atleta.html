@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>HEELSHOOT | Profilo atleta</title>
+
+<style>
+:root {
+  --bg:#101010;
+  --panel:#191919;
+  --red:#e3222b;
+  --white:#f5f5f5;
+  --muted:#999;
+  --line:#303030;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at left center,rgba(15,95,255,.55),transparent 60%),
+    radial-gradient(ellipse at right center,rgba(255,20,45,.55),transparent 60%),
+    #17191e;
+  background-attachment:fixed;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+header {
+  background:#111;
+  border-bottom:2px solid var(--red);
+}
+
+.top {
+  max-width:1100px;
+  margin:auto;
+  padding:22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  font-size:32px;
+  font-weight:900;
+  font-style:italic;
+  letter-spacing:-2px;
+}
+
+.logo span {color:var(--red)}
+
+.back {
+  font-size:13px;
+  color:#bbb;
+}
+
+.back:hover {color:white}
+
+main {
+  max-width:1000px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
+.profile-hero {
+  display:flex;
+  align-items:center;
+  gap:35px;
+  background:linear-gradient(120deg,#202c40,#171717 55%,#40191e);
+  border:1px solid #444;
+  border-bottom:3px solid var(--red);
+  padding:25px;
+}
+
+.profile-photo {
+  width:230px;
+  height:270px;
+  object-fit:cover;
+  object-position:top center;
+}
+
+.brand {
+  color:#bbb;
+  font-size:13px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+h1 {
+  font-size:clamp(28px,5vw,52px);
+  text-transform:uppercase;
+  margin:12px 0;
+  line-height:1;
+}
+
+.nickname {
+  color:#bbb;
+  font-style:italic;
+  font-size:18px;
+}
+
+.status {
+  display:inline-block;
+  margin-top:18px;
+  padding:7px 12px;
+  border-radius:4px;
+  font-size:12px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.active {
+  background:#163b28;
+  color:#65df9b;
+}
+
+.injured {
+  background:#432e16;
+  color:#ffb454;
+}
+
+.inactive {
+  background:#333;
+  color:#bbb;
+}
+
+.section {
+  margin-top:22px;
+  background:rgba(17,17,17,.94);
+  border:1px solid var(--line);
+  padding:24px;
+}
+
+.section h2 {
+  margin:0 0 20px;
+  padding-left:12px;
+  border-left:4px solid var(--red);
+  text-transform:uppercase;
+  font-size:20px;
+}
+
+.details {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.detail {
+  background:#222;
+  border:1px solid #303030;
+  padding:16px;
+}
+
+.detail small {
+  display:block;
+  color:#999;
+  margin-bottom:8px;
+  font-size:12px;
+  text-transform:uppercase;
+}
+
+.detail strong {
+  font-size:16px;
+}
+
+.career-item {
+  display:flex;
+  gap:20px;
+  padding:16px 0;
+  border-bottom:1px solid #303030;
+}
+
+.career-item:last-child {
+  border-bottom:0;
+}
+
+.career-year {
+  color:var(--red);
+  font-weight:bold;
+  min-width:90px;
+}
+
+.finisher {
+  background:#242424;
+  border-left:4px solid var(--red);
+  padding:20px;
+  font-size:24px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.moves {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+
+.move {
+  background:#292929;
+  border:1px solid #393939;
+  padding:10px 15px;
+  font-size:14px;
+}
+
+.title-row {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  background:#222;
+  padding:16px;
+  margin-bottom:8px;
+}
+
+.trophy {
+  font-size:24px;
+}
+
+.title-name {
+  flex:1;
+  font-weight:bold;
+}
+
+.reigns {
+  color:#d4af37;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.team {
+  padding:16px;
+  background:#222;
+  margin-bottom:10px;
+}
+
+.team small {
+  display:block;
+  margin-top:7px;
+  color:#999;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.stat {
+  background:#222;
+  text-align:center;
+  padding:25px 10px;
+}
+
+.stat strong {
+  display:block;
+  font-size:35px;
+  margin-bottom:10px;
+}
+
+.wins {color:#65df9b}
+.losses {color:#e3222b}
+.draws {color:#aaa}
+
+.stat small {
+  color:#aaa;
+  text-transform:uppercase;
+}
+
+.note {
+  color:#999;
+  font-size:12px;
+  line-height:1.6;
+}
+
+footer {
+  text-align:center;
+  color:#888;
+  padding:30px;
+  font-size:12px;
+}
+
+@media(max-width:650px) {
+  .profile-hero {
+    flex-direction:column;
+    text-align:center;
+    gap:15px;
+  }
+
+  .profile-photo {
+    width:180px;
+    height:210px;
+  }
+
+  .details {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .section {
+    padding:17px;
+  }
+
+  .logo {
+    font-size:25px;
+  }
+
+  .career-item {
+    gap:10px;
+  }
+
+  .title-row {
+    padding:12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <a class="logo" href="index.html">HEEL<span>SHOOT</span></a>
+    <a class="back" href="atleti.html">← Torna al roster</a>
+  </div>
+</header>
+
+<main id="profile"></main>
+
+<footer>
+  © HEELSHOOT — The Unfiltered Side of Wrestling
+</footer>
+
+<script>
+
+const athletes = {
+
+  "bron-breakker": {
+    name:"Bron Breakker",
+    realName:"Bronson Rechsteiner",
+    nickname:"The Unpredictable Badass",
+    federation:"WWE",
+    roster:"RAW",
+    status:"active",
+    birthDate:"1997-10-24",
+    birthplace:"Woodstock, Georgia",
+    nationality:"Statunitense",
+    height:"183 cm",
+    style:"Powerhouse",
+    trainer:"WWE Performance Center",
+    previousNames:"Bronson Rechsteiner",
+
+    photo:"https://www.wwe.com/f/styles/talent_champion_lg/public/2026/11/Bron_Breakker_Profile.png",
+
+    career:[
+      ["2021","WWE — NXT"],
+      ["2024","WWE — SmackDown"],
+      ["2024 – oggi","WWE — RAW"]
+    ],
+
+    finisher:"Spear",
+
+    moves:[
+      "Gorilla Press Powerslam",
+      "Steiner Recliner",
+      "The Khallas",
+      "Breakken-Steiner"
+    ],
+
+    titles:[
+      ["WWE Intercontinental Championship","2 regni"],
+      ["WWE World Tag Team Championship","2 regni"],
+      ["NXT Championship","2 regni"],
+      ["NXT Tag Team Championship","1 regno"],
+      ["Dusty Rhodes Tag Team Classic","2024"]
+    ],
+
+    teams:[
+      ["The Vision","Stable"],
+      ["The Wolfdogs","Ex tag team con Baron Corbin"]
+    ],
+
+    wins:null,
+    losses:null,
+    draws:null
+  }
+
+};
+
+const statusLabels = {
+  active:"Attivo",
+  injured:"Infortunato",
+  inactive:"Inattivo"
+};
+
+function calculateAge(birthDate) {
+  const birth = new Date(birthDate + "T00:00:00");
+  const today = new Date();
+
+  let age = today.getFullYear() - birth.getFullYear();
+
+  const month = today.getMonth() - birth.getMonth();
+
+  if(month < 0 ||
+    (month === 0 && today.getDate() < birth.getDate())) {
+    age--;
+  }
+
+  return age;
+}
+
+function formatDate(date) {
+  return new Date(date + "T00:00:00").toLocaleDateString(
+    "it-IT",
+    {day:"numeric",month:"long",year:"numeric"}
+  );
+}
+
+const params = new URLSearchParams(window.location.search);
+const athleteId = params.get("id") || "bron-breakker";
+const athlete = athletes[athleteId];
+const profile = document.getElementById("profile");
+
+if(!athlete) {
+
+  profile.innerHTML = `
+    <section class="section">
+      <h2>Profilo non ancora disponibile</h2>
+      <a href="atleti.html">← Torna al roster</a>
+    </section>
+  `;
+
+} else {
+
+  document.title = "HEELSHOOT | " + athlete.name;
+
+  const details = [
+    ["Nome reale",athlete.realName],
+    ["Data di nascita",formatDate(athlete.birthDate)],
+    ["Età",calculateAge(athlete.birthDate) + " anni"],
+    ["Nazionalità",athlete.nationality],
+    ["Luogo di nascita",athlete.birthplace],
+    ["Altezza",athlete.height],
+    ["Stile di wrestling",athlete.style],
+    ["Allenamento",athlete.trainer],
+    ["Precedenti ring name",athlete.previousNames]
+  ];
+
+  profile.innerHTML = `
+
+    <section class="profile-hero">
+
+      <img class="profile-photo"
+        src="${athlete.photo}"
+        alt="${athlete.name}"
+        onerror="this.style.visibility='hidden'">
+
+      <div>
+        <div class="brand">
+          ${athlete.federation} / ${athlete.roster}
+        </div>
+
+        <h1>${athlete.name}</h1>
+
+        <div class="nickname">
+          ${athlete.nickname}
+        </div>
+
+        <span class="status ${athlete.status}">
+          ● ${statusLabels[athlete.status]}
+        </span>
+      </div>
+
+    </section>
+
+    <section class="section">
+      <h2>Dati personali</h2>
+
+      <div class="details">
+        ${details.map(([label,value]) => `
+          <div class="detail">
+            <small>${label}</small>
+            <strong>${value}</strong>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Carriera</h2>
+
+      ${athlete.career.map(([year,event]) => `
+        <div class="career-item">
+          <div class="career-year">${year}</div>
+          <div>${event}</div>
+        </div>
+      `).join("")}
+    </section>
+
+    <section class="section">
+      <h2>Finisher</h2>
+
+      <div class="finisher">
+        ${athlete.finisher}
+      </div>
+
+      <h3>Signature moves</h3>
+
+      <div class="moves">
+        ${athlete.moves.map(move => `
+          <div class="move">${move}</div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Palmarès</h2>
+
+      ${athlete.titles.map(([name,reigns]) => `
+        <div class="title-row">
+          <span class="trophy">🏆</span>
+          <span class="title-name">${name}</span>
+          <span class="reigns">${reigns}</span>
+        </div>
+      `).join("")}
+    </section>
+
+    <section class="section">
+      <h2>Tag team e stable</h2>
+
+      ${athlete.teams.map(([name,description]) => `
+        <div class="team">
+          <strong>${name}</strong>
+          <small>${description}</small>
+        </div>
+      `).join("")}
+    </section>
+
+    <section class="section">
+      <h2>Statistiche di carriera</h2>
+
+      <div class="stats">
+        <div class="stat">
+          <strong class="wins">${athlete.wins ?? "—"}</strong>
+          <small>Vittorie</small>
+        </div>
+
+        <div class="stat">
+          <strong class="losses">${athlete.losses ?? "—"}</strong>
+          <small>Sconfitte</small>
+        </div>
+
+        <div class="stat">
+          <strong class="draws">${athlete.draws ?? "—"}</strong>
+          <small>Pareggi</small>
+        </div>
+      </div>
+
+      <p class="note">
+        Statistiche complete in fase di verifica.
+      </p>
+    </section>
+
+    <section class="section">
+      <p class="note">
+        Fonti:
+        <a href="https://www.wwe.com/superstars/bron-breakker" target="_blank" rel="noopener">WWE</a> ·
+        <a href="https://www.cagematch.net/?id=2&nr=24300" target="_blank" rel="noopener">Cagematch</a> ·
+        <a href="https://www.thesmackdownhotel.com/wrestlers/bron-breakker" target="_blank" rel="noopener">The SmackDown Hotel</a>
+      </p>
+    </section>
+
+  `;
+}
+
+</script>
+
+</body>
+</html>
