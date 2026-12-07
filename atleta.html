@@ -345,7 +345,36 @@ const SUPABASE_URL =
 
 const SUPABASE_KEY =
   "sb_publishable_TolE5lXeJSMlWEpxo6WhGQ_lAf0IrAx"
+async function loadAthleteGroups(athleteId) {
 
+  const url = new URL(
+    SUPABASE_URL + "/rest/v1/athlete_groups"
+  );
+
+  url.searchParams.set(
+    "athlete_slug", "eq." + athleteId
+  );
+
+  url.searchParams.set(
+    "select", "group_name,group_type,members,is_current,joined_at,left_at"
+  );
+
+  url.searchParams.set(
+    "order", "is_current.desc,joined_at.desc.nullslast"
+  );
+
+  const response = await fetch(url, {
+    headers: {
+      apikey: SUPABASE_KEY
+    }
+  });
+
+  if (!response.ok) {
+    throw new Error("Formazioni non disponibili");
+  }
+
+  return await response.json();
+}
 async function loadSeasonStats(athleteId) {
   const year = new Date().getFullYear();
 
@@ -569,15 +598,21 @@ if(!athlete) {
     </section>
 
     <section class="section">
-      <h2>Tag team e stable</h2>
+  <h2>Tag team e stable</h2>
 
-      ${athlete.teams.map(([name,description]) => `
-        <div class="team">
-          <strong>${name}</strong>
-          <small>${description}</small>
-        </div>
-      `).join("")}
-    </section>
+  <h3>Appartenenze attuali</h3>
+
+  <div id="current-groups">
+    Caricamento...
+  </div>
+
+  <h3>Appartenenze precedenti</h3>
+
+  <div id="previous-groups">
+    Caricamento...
+  </div>
+</section>
+    
     <section class="section">
   <h2>Bilancio stagionale ${new Date().getFullYear()}</h2>
 
@@ -631,6 +666,60 @@ if (athlete) {
     .catch(() => {
       document.getElementById("season-note").textContent =
         "Statistiche temporaneamente non disponibili.";
+    });
+}
+  function renderGroups(groups, containerId) {
+  const container = document.getElementById(containerId);
+  container.replaceChildren();
+
+  if (groups.length === 0) {
+    container.textContent = "Nessuna appartenenza registrata.";
+    return;
+  }
+
+  groups.forEach(group => {
+    const card = document.createElement("div");
+    card.className = "team";
+
+    const name = document.createElement("strong");
+    name.textContent = group.group_name;
+
+    const type = document.createElement("small");
+    type.textContent =
+      group.group_type === "stable" ? "Stable" : "Tag team";
+
+    card.appendChild(name);
+    card.appendChild(type);
+
+    if (group.members?.length) {
+      const members = document.createElement("small");
+      members.textContent = "Membri: " + group.members.join(", ");
+      card.appendChild(members);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+if (athlete) {
+  loadAthleteGroups(athleteId)
+    .then(groups => {
+      renderGroups(
+        groups.filter(g => g.is_current),
+        "current-groups"
+      );
+
+      renderGroups(
+        groups.filter(g => !g.is_current),
+        "previous-groups"
+      );
+    })
+    .catch(() => {
+      document.getElementById("current-groups").textContent =
+        "Dati temporaneamente non disponibili.";
+
+      document.getElementById("previous-groups").textContent =
+        "Dati temporaneamente non disponibili.";
     });
 }
 </script>
