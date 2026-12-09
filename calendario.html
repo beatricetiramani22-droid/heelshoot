@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>HEELSHOOT | The Unfiltered Side of Wrestling</title>
+<meta name="description" content="HEELSHOOT: news, risultati e approfondimenti sul wrestling internazionale.">
+
+<style>
+:root {
+  --bg:#101010;
+  --panel:#191919;
+  --red:#e3222b;
+  --white:#f5f5f5;
+  --muted:#999;
+  --line:#303030;
+}
+
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at left center,
+      rgba(15,95,255,.85) 0%,
+      rgba(15,95,255,.48) 30%,
+      transparent 62%),
+    radial-gradient(ellipse at right center,
+      rgba(255,20,45,.85) 0%,
+      rgba(255,20,45,.48) 30%,
+      transparent 62%),
+    #17191e;
+  background-attachment:fixed;
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+a {color:inherit;text-decoration:none}
+button,input,select {font:inherit}
+button {cursor:pointer}
+button:disabled {opacity:.45;cursor:default}
+header {border-bottom:1px solid var(--line);background:#111}
+
+.top {
+  max-width:1180px;
+  margin:auto;
+  padding:23px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  font-size:38px;
+  font-weight:1000;
+  letter-spacing:-2px;
+}
+
+.logo span {color:var(--red)}
+
+.tagline {
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+nav {
+  display:flex;
+  gap:24px;
+  flex-wrap:wrap;
+  padding:0 22px 18px;
+  max-width:1180px;
+  margin:auto;
+}
+
+nav a {
+  font-size:12px;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+nav a:hover,.active {color:var(--red)}
+
+.hero {
+  max-width:1180px;
+  margin:35px auto;
+  padding:0 22px;
+}
+
+.hero-box {
+  background:linear-gradient(110deg,
+    rgba(20,35,60,.88),
+    rgba(25,26,30,.94) 50%,
+    rgba(65,20,27,.88));
+  border:1px solid #41434b;
+  padding:55px 45px;
+  min-height:290px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  box-shadow:0 12px 45px rgba(0,0,0,.25);
+}
+
+.kicker {
+  color:var(--red);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+
+h1 {
+  font-size:clamp(38px,7vw,72px);
+  line-height:.98;
+  letter-spacing:-3px;
+  margin:17px 0;
+}
+
+.hero p {
+  color:#bbb;
+  max-width:540px;
+  line-height:1.7;
+}
+
+.section {
+  max-width:1180px;
+  margin:48px auto;
+  padding:0 22px;
+}
+
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  border-bottom:2px solid var(--red);
+  padding-bottom:13px;
+  margin-bottom:22px;
+}
+
+.section-head h2 {
+  font-size:19px;
+  letter-spacing:1px;
+  margin:0;
+  text-transform:uppercase;
+}
+
+.section-head span {
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:22px;
+  transition:.2s;
+}
+
+.card:hover {
+  border-color:var(--red);
+  transform:translateY(-3px);
+}
+
+.card h3 {font-size:19px;margin:14px 0 8px}
+.card p {font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.card small {color:var(--red);font-weight:bold;letter-spacing:2px}
+
+.federations {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.federation {
+  background:#191919;
+  border:1px solid var(--line);
+  padding:23px 12px;
+  text-align:center;
+  font-weight:900;
+  font-size:20px;
+}
+
+.federation:hover {
+  border-color:var(--red);
+  color:var(--red);
+}
+
+.federation small {
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  font-weight:normal;
+  margin-top:8px;
+}
+
+.notice {
+  border-left:3px solid var(--red);
+  background:#191919;
+  padding:20px;
+  color:#bbb;
+  line-height:1.7;
+  font-size:13px;
+}
+
+.btn {
+  background:var(--red);
+  color:white;
+  border:0;
+  padding:11px 17px;
+  font-size:12px;
+  font-weight:bold;
+  border-radius:3px;
+}
+
+.btn.secondary {
+  background:#202020;
+  border:1px solid #444;
+}
+
+.btn:hover {filter:brightness(1.15)}
+
+.preview-banner {
+  max-width:1136px;
+  margin:20px auto;
+  padding:14px;
+  background:#282319;
+  border:1px solid #80632c;
+  color:#f0d294;
+  font-size:13px;
+}
+
+.filters {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+input,select {
+  background:#161616;
+  color:white;
+  border:1px solid #444;
+  border-radius:3px;
+  padding:12px;
+  font-size:14px;
+}
+
+.filters input {flex:1;min-width:180px}
+
+.news-card {
+  background:#191919;
+  border:1px solid #303030;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.news-card:hover {
+  border-color:var(--red);
+  transform:translateY(-3px);
+}
+
+.news-photo {
+  aspect-ratio:16/9;
+  width:100%;
+  position:relative;
+  overflow:hidden;
+  background:#202126;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.news-photo img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+  background:#191919;
+}
+
+#article-dialog .news-photo {
+  aspect-ratio:auto;
+  height:clamp(200px,40vh,350px);
+}
+
+#article-dialog .news-photo img {
+  object-fit:contain;
+  object-position:center;
+}
+
+.placeholder {
+  width:100%;
+  height:100%;
+  min-height:120px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(125deg,#142c53,#181818,#502029);
+  color:white;
+}
+
+.placeholder strong {
+  font-size:clamp(19px,3vw,34px);
+  font-weight:1000;
+  letter-spacing:-1px;
+}
+
+.placeholder strong span {color:var(--red)}
+
+.placeholder small {
+  font-size:10px;
+  letter-spacing:2px;
+  color:#aaa;
+  margin-top:8px;
+}
+
+.news-body {padding:18px}
+
+.news-meta {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  font-size:10px;
+  margin-bottom:12px;
+}
+
+.badge {
+  display:inline-block;
+  padding:5px 8px;
+  background:#383838;
+  color:white;
+  font-size:10px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.badge-fed {background:#a71922}
+.badge-rumor {background:#7c561a;color:#fff}
+.badge-draft {background:#3a465b}
+.badge-review {background:#72531e}
+.badge-confirmed {background:#205c36}
+
+.news-body h3 {
+  font-size:19px;
+  line-height:1.3;
+  margin:0 0 10px;
+}
+
+.news-body p {
+  font-size:13px;
+  line-height:1.65;
+  color:#bbb;
+  margin:0 0 14px;
+}
+
+.news-date {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.news-credit {
+  color:#999;
+  font-size:10px;
+  padding:6px 12px;
+  background:#151515;
+}
+
+.featured {margin-bottom:20px}
+
+.featured .news-card {
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  align-items:center;
+}
+
+.featured .news-body {padding:28px}
+.featured .news-body h3 {font-size:clamp(22px,3vw,34px)}
+
+.pagination {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin:26px 0;
+  font-size:13px;
+}
+
+dialog {
+  width:min(820px,94vw);
+  max-height:90vh;
+  background:#191919;
+  color:white;
+  border:1px solid #555;
+  padding:25px;
+  border-radius:5px;
+}
+
+dialog::backdrop {background:rgba(0,0,0,.85)}
+dialog h2 {line-height:1.3}
+
+.dialog-top {
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:15px;
+}
+
+.login-form {
+  display:grid;
+  gap:14px;
+}
+
+.article-text {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.85;
+  color:#ddd;
+  font-size:16px;
+  margin-top:25px;
+}
+
+.article-source {
+  display:block;
+  color:#a4baff;
+  margin-top:24px;
+  overflow-wrap:anywhere;
+}
+
+footer {
+  margin-top:65px;
+  border-top:1px solid var(--line);
+  padding:30px 22px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+footer strong {color:var(--white)}
+
+@media(max-width:750px) {
+  .top {align-items:flex-start;flex-wrap:wrap}
+  nav {gap:16px}
+  .hero-box {padding:35px 24px}
+  .grid {grid-template-columns:1fr}
+  .federations {grid-template-columns:repeat(2,1fr)}
+  .featured .news-card {grid-template-columns:1fr}
+  .preview-banner {margin:15px 22px}
+  .filters select {flex:1}
+}
+
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.icon-btn{border:1px solid #444;background:#191919;color:white;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px}.icon-btn:hover,.icon-btn:focus-visible{border-color:var(--red);color:var(--red)}#main-nav{border-top:1px solid #303030;padding-top:18px}#back-top{position:fixed;right:20px;bottom:20px;z-index:5;font-size:25px;background:#a71922}.btn{display:inline-block}#all-news-link,#all-calendar-link,#all-results-link,#rumors .btn{margin-top:14px}.calendar-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;background:#191919;padding:12px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:760px;margin:auto}.weekday{text-align:center;color:#bbb;font-size:12px;padding:8px 0}.calendar-day{min-height:65px;min-width:0;background:#191919;color:white;border:1px solid #303030;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.calendar-day small{font-size:10px;color:#ffb1b5}.calendar-day.has-event{border-color:#b6363c}.calendar-day.selected-day{outline:2px solid #e3222b;background:#392024}.event-row,.result-event{background:#191919;border:1px solid #303030;padding:16px;margin:12px 0}.event-row h3{margin:8px 0}.event-row p{margin:8px 0}.results-table{border-collapse:collapse;width:100%;margin-bottom:14px;table-layout:fixed;overflow-wrap:anywhere}.results-table td,.results-table th{border-bottom:1px solid #444;text-align:left;padding:10px 6px;font-size:13px}.results-table th{color:#bbb}.athlete-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin:14px 0}.mini-athlete{background:#191919;border:1px solid #303030;padding:8px;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}.mini-athlete:hover{border-color:var(--red)}.athlete-photo{aspect-ratio:3/4;background:#252525;display:grid;place-items:center;overflow:hidden}.athlete-photo img{width:100%;height:100%;object-fit:contain;object-position:center}.athlete-photo span{color:#aaa;font-weight:bold;font-size:26px}.mini-athlete strong{font-size:14px}.status{font-size:11px;color:#bbb}.status.active{color:#9edba8}.status.injured{color:#ffb0b0}.status.inactive{color:#e2c481}.roster-section{margin:20px 0}.roster-section h3{border-bottom:1px solid var(--red);padding-bottom:10px}.search-result{display:block;width:100%;text-align:left;background:#242424;color:#fff;border:1px solid #404040;padding:12px;margin:6px 0}#global-query{width:100%}#roster-search{width:min(100%,420px)}@media(max-width:600px){.top{gap:12px;padding:15px}.logo{font-size:30px}.header-actions{gap:6px}.calendar-day{min-height:48px;font-size:12px}.calendar-day small{font-size:9px}.results-table td,.results-table th{font-size:11px}.section{padding:0 12px}.athlete-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <a class="logo" href="index.html">HEEL<span>SHOOT</span></a>
+      <div class="tagline">THE UNFILTERED SIDE OF WRESTLING</div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="global-search-button" aria-label="Apri ricerca" title="Cerca"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
+      <button class="icon-btn" id="menu-button" aria-expanded="false" aria-controls="main-nav" aria-label="Apri menu" title="Menu"><svg width="34" height="27" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 19 14 12 33 17 22 25Z M3 19v4l19 5 11-7v-4 M3 19V5 M14 12V1 M33 17V4 M22 25V10 M3 6l11-5 19 4-11 6z M3 10l11-5 19 4-11 6z M3 14l11-5 19 4-11 6z"/></svg></button>
+      <button class="btn secondary" id="login-button">Accesso redazione</button>
+      <button class="btn secondary" id="logout-button" hidden>Esci dall’anteprima</button>
+    </div>
+  </div>
+  <nav id="main-nav" hidden>
+    <a href="index.html">Home</a><a href="news.html">News</a><a href="rumors.html">Rumors</a>
+    <a href="federazione.html?fed=wwe">WWE / NXT</a><a href="federazione.html?fed=aew">AEW</a><a href="federazione.html?fed=aaa">AAA</a><a href="federazione.html?fed=njpw">NJPW</a>
+    <a href="risultati.html">Risultati</a><a href="calendario.html">Calendario</a><a href="atleti.html">Atleti</a>
+    <a href="redazione.html" id="editor-link" hidden>Redazione</a>
+  </nav>
+</header>
+
+<div class="preview-banner" id="preview-banner" hidden>
+  ANTEPRIMA RISERVATA — Stai visualizzando anche articoli non ancora pubblicati.
+</div>
+
+<main id="home">
+
+  <section class="hero">
+    <div class="hero-box">
+      <div class="kicker">WRESTLING. SENZA FILTRI.</div>
+      <h1>THE UNFILTERED<br>SIDE OF WRESTLING.</h1>
+      <p>Il mondo del wrestling raccontato senza compromessi.
+      News, risultati, rumors e approfondimenti dal ring internazionale.</p>
+    </div>
+  </section>
+
+  <section class="section" id="news">
+    <div class="section-head">
+      <h2 id="news-heading">Ultime notizie</h2>
+      <span>HEELSHOOT NEWSROOM</span>
+    </div>
+
+    <div class="filters" id="news-filters">
+      <input id="search" type="search"
+        placeholder="Cerca una notizia o un atleta..."
+        aria-label="Cerca notizie">
+
+      <select id="federation-filter" aria-label="Federazione">
+        <option value="all">Tutte le federazioni</option>
+        <option value="wwe">WWE / NXT</option>
+        <option value="aew">AEW</option>
+        <option value="aaa">AAA</option>
+        <option value="njpw">NJPW</option>
+        <option value="other">Altre federazioni</option>
+      </select>
+
+      <select id="category-filter" aria-label="Categoria">
+        <option value="all">Tutte le notizie</option>
+        <option value="news">News</option>
+        <option value="rumor">Rumors</option>
+        <option value="results">Risultati</option>
+        <option value="event">Eventi</option>
+      </select>
+    </div>
+
+    <p class="news-date" id="news-count" aria-live="polite">
+      Connessione al database...
+    </p>
+
+    <div id="featured-news" class="featured"></div>
+    <div class="grid" id="news-grid"></div>
+
+    <div class="pagination" id="pagination" hidden>
+      <button class="btn secondary" id="prev-page">Precedente</button>
+      <span id="page-info"></span>
+      <button class="btn secondary" id="next-page">Successiva</button>
+    </div>
+
+    <div class="notice" id="news-message" hidden></div>
+
+    <p class="news-date" id="last-update"></p>
+<a class="btn secondary" id="all-news-link" href="news.html">Tutte le notizie</a>
+  </section>
+
+  <section class="section" id="federazioni">
+    <div class="section-head">
+      <h2>Le federazioni</h2>
+      <span>INSIDE THE RING</span>
+    </div>
+
+    <div class="federations">
+      <a class="federation" href="federazione.html?fed=wwe">
+        WWE<small>RAW · SMACKDOWN · NXT</small>
+      </a>
+
+      <a class="federation" href="federazione.html?fed=aew">
+        AEW<small>ALL ELITE WRESTLING</small>
+      </a>
+
+      <a class="federation" href="federazione.html?fed=aaa">
+        AAA<small>LUCHA LIBRE</small>
+      </a>
+
+      <a class="federation" href="federazione.html?fed=njpw">
+        NJPW<small>NEW JAPAN</small>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="rumors">
+    <div class="section-head">
+      <h2>Rumors & indiscrezioni</h2>
+      <span>DA VERIFICARE</span>
+    </div>
+
+    <div class="grid" id="rumors-grid"></div>
+
+    <div class="notice" id="rumors-empty">
+      Nessuna indiscrezione disponibile.
+    </div>
+
+    <a class="btn secondary" href="rumors.html">Tutti i rumors</a>
+  </section>
+
+  <section class="section" id="risultati">
+    <div class="section-head">
+      <h2>Risultati</h2>
+      <span>IN THE RECORD BOOKS</span>
+    </div>
+
+    <div id="results-board"></div><a class="btn secondary" id="all-results-link" href="risultati.html">Tutti i risultati</a>
+  </section>
+  <section class="section" id="calendario">
+    <div class="section-head"><h2>Prossimi eventi</h2><span>COMING NEXT</span></div>
+    <div class="calendar-toolbar"><button class="btn secondary" id="month-prev" aria-label="Mese precedente">‹</button><strong id="month-label"></strong><button class="btn secondary" id="month-next" aria-label="Mese successivo">›</button></div>
+    <div id="calendar-grid" class="calendar-grid"></div><p class="news-date">Seleziona un giorno. Le date del calendario sono in ora italiana.</p><div id="day-events"></div><p class="news-date" id="calendar-note"></p><a class="btn secondary" id="all-calendar-link" href="calendario.html">Calendario completo</a>
+  </section>
+  <section class="section" id="atleti">
+    <div class="section-head">
+      <h2>Atleti</h2>
+      <span>THE ROSTER</span>
+    </div>
+
+    <a class="card" id="roster-home-link" href="atleti.html" style="display:block">
+      <small>ROSTER</small>
+      <h3>Esplora tutti gli atleti</h3>
+      <p>WWE, AEW, AAA e NJPW. Foto, profili, roster e statistiche.</p>
+    </a>
+    <div id="roster-browser" hidden><input id="roster-search" type="search" placeholder="Cerca atleta" aria-label="Cerca atleta"><div id="roster-board"></div></div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>HEELSHOOT</strong><br><br>
+  THE UNFILTERED SIDE OF WRESTLING.<br><br>
+  © 2026 HEELSHOOT · Tutti i diritti riservati.
+</footer>
+
+<dialog id="login-dialog">
+  <div class="dialog-top">
+    <button class="btn secondary" id="close-login">Chiudi</button>
+  </div>
+
+  <h2>Accesso redazione</h2>
+
+  <p>Accedi per visualizzare le notizie in anteprima.</p>
+
+  <form class="login-form" id="login-form">
+    <label for="email">Email</label>
+    <input id="email" type="email"
+      autocomplete="username" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password"
+      autocomplete="current-password" required>
+
+    <button class="btn" id="submit-login" type="submit">
+      Accedi
+    </button>
+
+    <p id="login-message" aria-live="polite"></p>
+  </form>
+</dialog>
+
+<dialog id="article-dialog">
+  <div class="dialog-top">
+    <button class="btn secondary" id="close-article">Chiudi articolo</button>
+  </div>
+
+  <div id="article-content"></div>
+</dialog>
+
+<button id="back-top" class="icon-btn" aria-label="Torna in cima" title="Torna in cima" hidden>↑</button>
+<dialog id="search-dialog"><div class="dialog-top"><button class="btn secondary" id="close-search">Chiudi</button></div><h2>Cerca in HEELSHOOT</h2><input id="global-query" type="search" placeholder="Nome atleta, parola o argomento" aria-label="Ricerca globale"><p id="global-count" class="news-date" aria-live="polite"></p><div id="global-results"></div></dialog>
+<script src="roster-data.js"></script><script src="eventi-data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+  "https://paeulvtihqowfmwvcbpj.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_TolE5lXeJSMlWEpxo6WhGQ_lAf0IrAx";
+
+const EDITOR_ID =
+  "cd75ce3f-aba1-437f-9888-8041ef793be5";
+
+const PAGE_SIZE = 24;
+const route = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/,'');
+const requestedFed = new URLSearchParams(location.search).get('fed') || 'wwe';
+const selectedFed = ['wwe','aew','aaa','njpw'].includes(requestedFed) ? requestedFed : 'wwe';
+const isHome = route === 'index';
+const isFed = route === 'federazione';
+
+const $ = id => document.getElementById(id);
+
+let db;
+let articles = [];
+let promotions = new Map();
+let currentPage = 1;
+let currentUser = null;
+let loadSequence = 0;
+let detailSequence = 0;
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function safeUrl(value) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function normalizeFederation(value) {
+  const name = String(value || "").toLowerCase();
+
+  if (name.includes("wwe") || name.includes("nxt")) return "wwe";
+  if (name.includes("aew") || name.includes("all elite")) return "aew";
+  if (name.includes("aaa")) return "aaa";
+  if (name.includes("njpw") || name.includes("new japan")) return "njpw";
+
+  return "other";
+}
+
+function federationName(article) {
+  const promotion = promotions.get(article.promotion_id);
+
+  return promotion
+    ? String(promotion.name || promotion.slug).toUpperCase()
+    : "WRESTLING";
+}
+
+function categoryOf(article) {
+  if (
+    article.verification_status === "rumor" ||
+    ["rumor","rumors"].includes(article.category)
+  ) return "rumor";
+
+  return article.category || "news";
+}
+
+function categoryName(article) {
+  const labels = {
+    news:"NEWS",
+    rumor:"RUMOR",
+    results:"RISULTATI",
+    event:"EVENTI",
+    analysis:"APPROFONDIMENTO"
+  };
+
+  return labels[categoryOf(article)] || "WRESTLING";
+}
+
+function dateLabel(article) {
+  const value = article.published_at || article.created_at;
+
+  if (!value) return "";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "";
+
+  return (article.published_at ? "" : "Inserito il ") +
+    date.toLocaleString("it-IT", {
+      day:"2-digit",
+      month:"long",
+      year:"numeric",
+      hour:"2-digit",
+      minute:"2-digit",
+      timeZone:"Europe/Rome"
+    });
+}
+
+function makePlaceholder() {
+  const box = element("div","placeholder");
+  const brand = element("strong","","HEEL");
+
+  brand.append(element("span","","SHOOT"));
+  box.append(brand);
+  box.append(element("small","","IMMAGINE IN ATTESA"));
+
+  return box;
+}
+
+function makePhoto(article) {
+  const box = element("div","news-photo");
+  const url = safeUrl(article.image_url);
+
+  if (url && article.image_license) {
+    const image = document.createElement("img");
+
+    image.src = url;
+    image.alt = article.image_alt || article.title || "";
+    image.loading = "lazy";
+    image.referrerPolicy = "no-referrer";
+
+    image.addEventListener("error", () => {
+      box.replaceChildren(makePlaceholder());
+    }, {once:true});
+
+    box.append(image);
+  } else {
+    box.append(makePlaceholder());
+  }
+
+  return box;
+}
+
+function makeCredit(article) {
+  if (!article.image_url || !article.image_license) return null;
+
+  const credit = element("div","news-credit",
+    [article.image_credit, article.image_license]
+      .filter(Boolean).join(" · ")
+  );
+
+  const source = safeUrl(article.image_source_url);
+
+  if (source) {
+    const link = element("a",""," · Fonte immagine");
+    link.href = source;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    credit.append(link);
+  }
+
+  return credit;
+}
+
+function makeBadges(article) {
+  const meta = element("div","news-meta");
+
+  meta.append(
+    element("span","badge badge-fed",federationName(article)),
+    element("span","badge",categoryName(article))
+  );
+
+  if (categoryOf(article) === "rumor") {
+    meta.append(
+      element("span","badge badge-rumor","DA VERIFICARE")
+    );
+  } else if (article.verification_status === "confirmed") {
+    meta.append(
+      element("span","badge badge-confirmed","CONFERMATA")
+    );
+  } else {
+    meta.append(
+      element("span","badge","NON VERIFICATA")
+    );
+  }
+
+  if (article.editorial_status === "draft") {
+    meta.append(
+      element("span","badge badge-draft","BOZZA")
+    );
+  }
+
+  if (article.editorial_status === "review") {
+    meta.append(
+      element("span","badge badge-review","DA REVISIONARE")
+    );
+  }
+
+  return meta;
+}
+
+function makeCard(article) {
+  const card = element("article","news-card");
+
+  card.tabIndex = 0;
+  card.setAttribute("role","button");
+  card.setAttribute("aria-label",article.title);
+
+  const body = element("div","news-body");
+
+  body.append(makeBadges(article));
+  body.append(element("h3","",article.title));
+
+  if (article.summary) {
+    const summary = String(article.summary);
+
+    body.append(element("p","",
+      summary.length > 200
+        ? summary.slice(0,200) + "…"
+        : summary
+    ));
+  }
+
+  body.append(element("div","news-date",dateLabel(article)));
+
+  const photoBox = element("div");
+
+  photoBox.append(makePhoto(article));
+
+  const credit = makeCredit(article);
+  if (credit) photoBox.append(credit);
+
+  card.append(photoBox,body);
+
+  card.addEventListener("click", event => {
+    if (!event.target.closest("a")) openArticle(article.id);
+  });
+
+  card.addEventListener("keydown", event => {
+    if (
+      event.target === card &&
+      (event.key === "Enter" || event.key === " ")
+    ) {
+      event.preventDefault();
+      openArticle(article.id);
+    }
+  });
+
+  return card;
+}
+
+function filteredArticles() {
+  const query = $("search").value.trim().toLowerCase();
+  const federation = $("federation-filter").value;
+  const category = $("category-filter").value;
+
+  return articles.filter(article => {
+    const promotion = promotions.get(article.promotion_id);
+
+    const fed = normalizeFederation(
+      promotion
+        ? (promotion.slug || "") + " " + (promotion.name || "")
+        : ""
+    );
+
+    const searchable = [
+      article.content,
+      article.title,
+      article.summary,
+      federationName(article)
+    ].filter(Boolean).join(" ").toLowerCase();
+
+    return (
+      (federation === "all" || federation === fed) &&
+      (category === "all" || category === categoryOf(article)) &&
+      (!query || searchable.includes(query))
+    );
+  });
+}
+
+function renderNews() {
+  const filtered = filteredArticles();
+  if (isHome) { for(let i=filtered.length-1;i>=0;i--) if(categoryOf(filtered[i])==='rumor') filtered.splice(i,1); filtered.splice(4); }
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filtered.length / PAGE_SIZE)
+  );
+
+  currentPage = Math.min(currentPage,totalPages);
+
+  $("featured-news").replaceChildren();
+  $("news-grid").replaceChildren();
+
+  $("news-count").textContent =
+    filtered.length + " articoli disponibili";
+
+  $("news-message").hidden = filtered.length !== 0;
+
+  $("news-message").textContent =
+    "Nessun articolo disponibile per questa selezione.";
+
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageArticles = filtered.slice(start,start + PAGE_SIZE);
+
+  if (currentPage === 1 && pageArticles.length) {
+    $("featured-news").append(makeCard(pageArticles.shift()));
+  }
+
+  for (const article of pageArticles) {
+    $("news-grid").append(makeCard(article));
+  }
+
+  $("pagination").hidden = totalPages <= 1;
+  $("page-info").textContent =
+    "Pagina " + currentPage + " di " + totalPages;
+
+  $("prev-page").disabled = currentPage <= 1;
+  $("next-page").disabled = currentPage >= totalPages;
+}
+
+function renderSection(gridId,emptyId,category) {
+  const selected = articles
+    .filter(article => categoryOf(article) === category)
+    .slice(0,4);
+
+  $(gridId).replaceChildren();
+
+  for (const article of selected) {
+    $(gridId).append(makeCard(article));
+  }
+
+  $(emptyId).hidden = selected.length > 0;
+}
+
+function renderAll() {
+  renderNews();
+  renderSection("rumors-grid","rumors-empty","rumor");
+  if ($("search-dialog").open) renderGlobal();
+}
+
+async function loadNews() {
+  const sequence = ++loadSequence;
+
+  try {
+    const promotionResult = await db
+      .from("promotions")
+      .select("id,name,slug");
+
+    const nextPromotions = new Map(
+      (promotionResult.data || [])
+        .map(promotion => [promotion.id,promotion])
+    );
+
+    const collected = [];
+    const batch = 200;
+
+    for (let offset = 0; ; offset += batch) {
+      const {data,error} = await db
+        .from("articles")
+        .select(
+          "id,title,summary,content,category," +
+          "verification_status,editorial_status," +
+          "promotion_id,created_at,published_at," +
+          "image_url,image_alt,image_credit," +
+          "image_source_url,image_license"
+        )
+        .order("created_at",{ascending:false})
+        .order("id",{ascending:false})
+        .range(offset,offset + batch - 1);
+
+      if (sequence !== loadSequence) return;
+      if (error) throw error;
+
+      collected.push(...(data || []));
+
+      if (!data || data.length < batch) break;
+    }
+
+    if (sequence !== loadSequence) return;
+
+    articles = collected;
+    promotions = nextPromotions;
+
+    renderAll();
+
+    $("last-update").textContent =
+      "Ultimo aggiornamento: " +
+      new Date().toLocaleString("it-IT",{
+        timeZone:"Europe/Rome"
+      });
+
+    if (promotionResult.error) {
+      $("last-update").textContent +=
+        " · Classificazione federazioni non disponibile.";
+    }
+
+  } catch(error) {
+    if (sequence !== loadSequence) return;
+
+    $("news-message").hidden = false;
+    $("news-message").textContent =
+      "Errore durante il caricamento delle notizie: " +
+      error.message;
+
+    $("news-count").textContent =
+      "Caricamento non riuscito";
+  }
+}
+
+async function openArticle(id) {
+  const sequence = ++detailSequence;
+
+  $("article-content").textContent =
+    "Caricamento articolo...";
+
+  if (!$("article-dialog").open) {
+    $("article-dialog").showModal();
+  }
+
+  try {
+    const {data:article,error} = await db
+      .from("articles")
+      .select(
+        "id,title,summary,content,category," +
+        "verification_status,editorial_status," +
+        "promotion_id,created_at,published_at," +
+        "original_url,image_url,image_alt," +
+        "image_credit,image_source_url,image_license"
+      )
+      .eq("id",id)
+      .single();
+
+    if (sequence !== detailSequence) return;
+    if (error) throw error;
+
+    const container = $("article-content");
+
+    container.replaceChildren();
+
+    container.append(
+      makeBadges(article),
+      element("h2","",article.title),
+      element("p","news-date",dateLabel(article)),
+      makePhoto(article)
+    );
+
+    const credit = makeCredit(article);
+    if (credit) container.append(credit);
+
+    container.append(
+      element("div","article-text",
+        article.content ||
+        article.summary ||
+        "Testo non disponibile."
+      )
+    );
+
+    const source = safeUrl(article.original_url);
+
+    if (source) {
+      const link = element(
+        "a","article-source","Leggi la fonte originale"
+      );
+
+      link.href = source;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      container.append(link);
+    }
+
+  } catch(error) {
+    if (sequence !== detailSequence) return;
+
+    $("article-content").textContent =
+      "Articolo non disponibile o accesso non autorizzato.";
+  }
+}
+
+function updateAuth(session) {
+  currentUser = session?.user || null;
+
+  const isEditor = currentUser?.id === EDITOR_ID;
+
+  $("login-button").hidden = Boolean(currentUser);
+  $("logout-button").hidden = !currentUser;
+  $("preview-banner").hidden = !isEditor;
+  $("editor-link").hidden = true; // Pannello redazionale rinviato.
+
+  loadSequence++;
+  detailSequence++;
+
+  articles = [];
+  currentPage = 1;
+  if ($("search-dialog").open) $("search-dialog").close();
+  $("global-results").replaceChildren();
+  $("global-query").value = "";
+
+  $("article-content").replaceChildren();
+
+  if ($("article-dialog").open) {
+    $("article-dialog").close();
+  }
+
+  renderAll();
+
+  $("news-count").textContent = "Caricamento notizie...";
+
+  loadNews();
+}
+
+$("login-button").onclick = () => {
+  $("login-message").textContent = "";
+  $("login-dialog").showModal();
+};
+
+$("close-login").onclick = () => $("login-dialog").close();
+
+$("close-article").onclick = () => {
+  detailSequence++;
+  $("article-dialog").close();
+  $("article-content").replaceChildren();
+};
+
+$("login-form").addEventListener("submit",async event => {
+  event.preventDefault();
+
+  if (!db) {
+    $("login-message").textContent =
+      "Connessione a Supabase non configurata.";
+    return;
+  }
+
+  $("submit-login").disabled = true;
+  $("login-message").textContent = "Accesso in corso...";
+
+  try {
+    const {data,error} = await db.auth.signInWithPassword({
+      email:$("email").value.trim(),
+      password:$("password").value
+    });
+
+    if (error) throw error;
+
+    if (data.user?.id !== EDITOR_ID) {
+      await db.auth.signOut({scope:"local"});
+
+      $("login-message").textContent =
+        "Account non autorizzato all'anteprima.";
+
+      return;
+    }
+
+    $("login-form").reset();
+    $("login-message").textContent = "";
+    $("login-dialog").close();
+
+  } catch(error) {
+    $("login-message").textContent =
+      "Accesso non riuscito. Controlla email e password.";
+  } finally {
+    $("password").value = "";
+    $("submit-login").disabled = false;
+  }
+});
+
+$("logout-button").onclick = async () => {
+  const {error} = await db.auth.signOut({scope:"local"});
+
+  if (error) {
+    alert("Impossibile disconnettersi. Riprova.");
+  }
+};
+
+["search","federation-filter","category-filter"].forEach(id => {
+  $(id).addEventListener(
+    id === "search" ? "input" : "change",
+    () => {
+      currentPage = 1;
+      renderNews();
+    }
+  );
+});
+
+document.querySelectorAll("[data-fed]").forEach(link => {
+  link.addEventListener("click",() => {
+    $("federation-filter").value = link.dataset.fed;
+    $("category-filter").value = "all";
+    $("search").value = "";
+    currentPage = 1;
+    renderNews();
+  });
+});
+
+document.querySelectorAll("[data-category]").forEach(button => {
+  button.addEventListener("click",() => {
+    $("category-filter").value = button.dataset.category;
+    $("federation-filter").value = "all";
+    $("search").value = "";
+    currentPage = 1;
+    renderNews();
+    $("news").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+$("prev-page").onclick = () => {
+  currentPage--;
+  renderNews();
+  $("news").scrollIntoView({behavior:"smooth"});
+};
+
+$("next-page").onclick = () => {
+  currentPage++;
+  renderNews();
+  $("news").scrollIntoView({behavior:"smooth"});
+};
+
+if (
+  !window.supabase ||
+  SUPABASE_KEY === "INCOLLA_QUI_LA_TUA_PUBLISHABLE_KEY"
+) {
+  $("news-count").textContent =
+    "Connessione al database non configurata.";
+
+  $("news-message").hidden = false;
+
+  $("news-message").textContent =
+    "Inserire la chiave pubblica Supabase nel file index.html.";
+
+} else {
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  db.auth.onAuthStateChange((event,session) => {
+    if (
+      event === "INITIAL_SESSION" ||
+      event === "SIGNED_OUT" ||
+      (
+        event === "SIGNED_IN" &&
+        session?.user?.id !== currentUser?.id
+      )
+    ) {
+      setTimeout(() => updateAuth(session),0);
+    }
+  });
+
+  setInterval(() => {
+    if (!document.hidden) loadNews();
+  },300000);
+}
+
+const norm = v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const fedLabel=selectedFed.toUpperCase();
+function setupRoute(){
+ const show={index:['news','federazioni','rumors','risultati','calendario','atleti'],news:['news'],rumors:['news'],federazione:['news','calendario','atleti','risultati'],risultati:['risultati'],calendario:['calendario'],atleti:['atleti']}[route]||['news'];
+ document.querySelector('.hero').hidden=!isHome;
+ document.querySelectorAll('main > section.section').forEach(e=>e.hidden=!show.includes(e.id));
+ $('news-filters').hidden=isHome;
+ $('all-news-link').hidden=!isHome;
+ $('all-results-link').hidden=route==='risultati';$('all-calendar-link').hidden=route==='calendario';
+ $('roster-home-link').hidden=!isHome;$('roster-browser').hidden=isHome;
+ if(route==='rumors'){$('news-heading').textContent='Rumors e indiscrezioni';$('category-filter').value='rumor';$('category-filter').disabled=true;}
+ if(isFed){$('news-heading').textContent='News '+fedLabel;$('federation-filter').value=selectedFed;$('federation-filter').disabled=true;}
+ if(!isHome)document.title='HEELSHOOT | '+(isFed?fedLabel:route.charAt(0).toUpperCase()+route.slice(1));
+}
+$('menu-button').onclick=()=>{const nav=$('main-nav');nav.hidden=!nav.hidden;$('menu-button').setAttribute('aria-expanded',String(!nav.hidden));};
+$('back-top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+window.addEventListener('scroll',()=>{$('back-top').hidden=window.scrollY<350;},{passive:true});
+function linkTo(label,url){const a=element('a','btn secondary',label);a.href=url;return a;}
+function athleteCard(a){const card=element('a','mini-athlete');card.href='atleta.html?id='+encodeURIComponent(a.id);const photo=element('div','athlete-photo');const fallback=()=>photo.replaceChildren(element('span','',a.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('')));if(a.photo&&safeUrl(a.photo)){const img=element('img');img.src=a.photo;img.alt=a.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=fallback;photo.append(img);}else fallback();card.append(photo,element('strong','',a.name),element('small','news-date',a.federation+' · '+a.roster),element('small','status '+a.status,({active:'Attivo',injured:'Infortunato',inactive:'Inattivo',unknown:'Stato da verificare'})[a.status]||'Stato da verificare'));return card;}
+function renderRoster(){const board=$('roster-board');board.replaceChildren();if(isHome)return;const q=norm($('roster-search').value);for(const section of rosterSections){if(isFed&&section.federation.toLowerCase()!==selectedFed)continue;const list=rosterEntries.filter(x=>x.federation===section.federation&&x.roster===section.roster&&norm(x.name).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'it'));if(q&&!list.length)continue;const block=element('section','roster-section');block.append(element('h3','',section.federation===section.roster?section.federation:section.federation+' · '+section.roster));const source=linkTo('Fonte roster',section.source);source.target='_blank';source.rel='noopener noreferrer';block.append(source);const grid=element('div','athlete-grid');for(const a of list)grid.append(athleteCard(a));block.append(grid);if(!list.length)block.append(element('p','notice','Roster non ancora inserito.'));board.append(block);}}
+$('roster-search').oninput=renderRoster;
+function renderGlobal(){const query=norm($('global-query').value.trim());const root=$('global-results');root.replaceChildren();if(!query){$('global-count').textContent='Cerca tra notizie e schede atleti.';return;}const foundAthletes=rosterEntries.filter(a=>norm([a.name,a.federation,a.roster].join(' ')).includes(query));const foundNews=articles.filter(a=>norm([a.title,a.summary,a.content,federationName(a)].join(' ')).includes(query));$('global-count').textContent=foundNews.length+' articoli · '+foundAthletes.length+' schede atleti';root.append(element('h3','','Atleti'));const grid=element('div','athlete-grid');for(const a of foundAthletes)grid.append(athleteCard(a));root.append(grid);root.append(element('h3','','Articoli'));for(const a of foundNews){const b=element('button','search-result',a.title);b.onclick=()=>{$('search-dialog').close();openArticle(a.id);};root.append(b);}}
+$('global-search-button').onclick=()=>{$('search-dialog').showModal();$('global-query').focus();renderGlobal();};$('close-search').onclick=()=>$('search-dialog').close();$('global-query').oninput=renderGlobal;
+let eventsData=initialEvents,resultsData=initialResults;
+let dataOrigin='Dati iniziali verificati il 9 dicembre 2026; aggiornamento manuale.';
+const dateKey=(date,tz='Europe/Rome')=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(date));const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
+const todayKey=dateKey(new Date());let chosenDay=todayKey;let monthDate=new Date(todayKey.slice(0,7)+'-01T12:00:00Z');
+const eventFilter=()=>eventsData.filter(e=>!isFed||e.federation.toLowerCase()===selectedFed);
+function formatTime(date,tz){return new Intl.DateTimeFormat('it-IT',{timeZone:tz,weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'short'}).format(new Date(date));}
+function renderCalendar(){const root=$('calendar-grid');root.replaceChildren();const year=monthDate.getUTCFullYear(),m=monthDate.getUTCMonth();$('month-label').textContent=new Intl.DateTimeFormat('it-IT',{month:'long',year:'numeric',timeZone:'UTC'}).format(monthDate);for(const d of ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'])root.append(element('div','weekday',d));const offset=(new Date(Date.UTC(year,m,1)).getUTCDay()+6)%7;for(let i=0;i<offset;i++)root.append(element('div'));const days=new Date(Date.UTC(year,m+1,0)).getUTCDate();const events=eventFilter();for(let day=1;day<=days;day++){const key=year+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');const n=events.filter(e=>dateKey(e.starts_at)===key).length;const b=element('button','calendar-day'+(n?' has-event':'')+(key===chosenDay?' selected-day':''),String(day));if(n)b.append(element('small','',n+' '+(n===1?'evento':'eventi')));b.setAttribute('aria-pressed',String(key===chosenDay));b.onclick=()=>{chosenDay=key;renderCalendar();};root.append(b);}const list=$('day-events');list.replaceChildren();list.append(element('h3','',new Intl.DateTimeFormat('it-IT',{dateStyle:'full',timeZone:'UTC'}).format(new Date(chosenDay+'T12:00:00Z'))));const items=events.filter(e=>dateKey(e.starts_at)===chosenDay).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));if(!items.length)list.append(element('p','notice','Nessun evento verificato per questa data.'));for(const e of items){const card=element('article','event-row');card.append(element('small','badge badge-fed',e.federation),element('h3','',e.title),element('p','news-date',e.city+' · '+e.time_kind),element('p','','Italia: '+formatTime(e.starts_at,'Europe/Rome')),element('p','','Locale: '+formatTime(e.starts_at,e.local_tz)));const a=linkTo('Fonte ufficiale',e.source_url);a.target='_blank';a.rel='noopener noreferrer';card.append(a);list.append(card);}$('calendar-note').textContent=dataOrigin+' Gli orari in biglietteria non coincidono necessariamente con quelli TV.';}
+function moveMonth(n){monthDate=new Date(Date.UTC(monthDate.getUTCFullYear(),monthDate.getUTCMonth()+n,1,12));chosenDay=monthDate.toISOString().slice(0,10);renderCalendar();}
+$('month-prev').onclick=()=>moveMonth(-1);$('month-next').onclick=()=>moveMonth(1);
+function renderResults(){const root=$('results-board');root.replaceChildren();let rows=resultsData.filter(r=>!isFed||r.federation.toLowerCase()===selectedFed).sort((a,b)=>b.event_date.localeCompare(a.event_date));if(isHome)rows=rows.slice(0,3);if(!rows.length)root.append(element('p','notice','Nessun risultato verificato per questa selezione.'));for(const r of rows){const box=element('article','result-event');box.append(element('h3','',r.federation+' · '+r.title+' · '+r.event_date.split('-').reverse().join('/')));const table=element('table','results-table');const tr=element('tr');for(const h of ['Match','Vincitore','Cambio cintura'])tr.append(element('th','',h));table.append(tr);for(const match of r.matches||[]){const row=element('tr');for(const x of [match.match,match.winner,match.title_change||'Non indicato'])row.append(element('td','',x));table.append(row);}box.append(table);const a=linkTo('Fonte ufficiale',r.source_url);a.target='_blank';a.rel='noopener noreferrer';box.append(a);root.append(box);}}
+async function loadSchedules(){if(!db)return;try{const [e,r]=await Promise.all([db.from('heelshoot_events').select('federation,title,starts_at,local_tz,city,source_url,time_kind').order('starts_at'),db.from('heelshoot_event_results').select('federation,title,event_date,source_url,matches').order('event_date',{ascending:false})]);if(!e.error){eventsData=e.data||[];dataOrigin='Calendario Supabase · eventi verificati inseriti dalla redazione.';}if(!r.error)resultsData=r.data||[];renderCalendar();renderResults();}catch(e){console.warn('Calendario: dati iniziali',e);}}
+setupRoute();renderRoster();renderCalendar();renderResults();loadSchedules();
+
+</script>
+
+</body>
+</html>
