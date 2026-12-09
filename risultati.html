@@ -466,6 +466,13 @@ footer strong {color:var(--white)}
 }
 
 .header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.icon-btn{border:1px solid #444;background:#191919;color:white;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px}.icon-btn:hover,.icon-btn:focus-visible{border-color:var(--red);color:var(--red)}#main-nav{border-top:1px solid #303030;padding-top:18px}#back-top{position:fixed;right:20px;bottom:20px;z-index:5;font-size:25px;background:#a71922}.btn{display:inline-block}#all-news-link,#all-calendar-link,#all-results-link,#rumors .btn{margin-top:14px}.calendar-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;background:#191919;padding:12px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;max-width:760px;margin:auto}.weekday{text-align:center;color:#bbb;font-size:12px;padding:8px 0}.calendar-day{min-height:65px;min-width:0;background:#191919;color:white;border:1px solid #303030;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.calendar-day small{font-size:10px;color:#ffb1b5}.calendar-day.has-event{border-color:#b6363c}.calendar-day.selected-day{outline:2px solid #e3222b;background:#392024}.event-row,.result-event{background:#191919;border:1px solid #303030;padding:16px;margin:12px 0}.event-row h3{margin:8px 0}.event-row p{margin:8px 0}.results-table{border-collapse:collapse;width:100%;margin-bottom:14px;table-layout:fixed;overflow-wrap:anywhere}.results-table td,.results-table th{border-bottom:1px solid #444;text-align:left;padding:10px 6px;font-size:13px}.results-table th{color:#bbb}.athlete-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin:14px 0}.mini-athlete{background:#191919;border:1px solid #303030;padding:8px;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}.mini-athlete:hover{border-color:var(--red)}.athlete-photo{aspect-ratio:3/4;background:#252525;display:grid;place-items:center;overflow:hidden}.athlete-photo img{width:100%;height:100%;object-fit:contain;object-position:center}.athlete-photo span{color:#aaa;font-weight:bold;font-size:26px}.mini-athlete strong{font-size:14px}.status{font-size:11px;color:#bbb}.status.active{color:#9edba8}.status.injured{color:#ffb0b0}.status.inactive{color:#e2c481}.roster-section{margin:20px 0}.roster-section h3{border-bottom:1px solid var(--red);padding-bottom:10px}.search-result{display:block;width:100%;text-align:left;background:#242424;color:#fff;border:1px solid #404040;padding:12px;margin:6px 0}#global-query{width:100%}#roster-search{width:min(100%,420px)}@media(max-width:600px){.top{gap:12px;padding:15px}.logo{font-size:30px}.header-actions{gap:6px}.calendar-day{min-height:48px;font-size:12px}.calendar-day small{font-size:9px}.results-table td,.results-table th{font-size:11px}.section{padding:0 12px}.athlete-grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}}
+
+.ple-home-card{display:block;width:min(100%,245px);background:#101010;border:1px solid #444;border-top:2px solid var(--red);transition:transform .2s,border-color .2s;overflow:hidden}
+.ple-home-card:hover,.ple-home-card:focus-visible{border-color:var(--red);transform:translateY(-3px)}
+.ple-home-poster{aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(125deg,#142c53,#181818,#502029);overflow:hidden;font-size:23px;font-weight:900;letter-spacing:1px}
+.ple-home-poster img{width:100%;height:100%;object-fit:contain;display:block;background:#101010}
+.ple-home-body{padding:14px;display:grid;gap:8px}.ple-home-body small{color:#ff737a;font-size:10px;font-weight:bold;letter-spacing:1px}.ple-home-body strong{font-size:17px}.ple-home-body span{font-size:12px;color:#bbb}.ple-home-body .ple-home-cta{color:#fff;font-weight:bold}.ple-home-credit{font-size:10px;color:#bbb;max-width:245px;overflow-wrap:anywhere;margin:6px 0}.ple-home-credit a{text-decoration:underline}
+#editor-captcha{min-height:65px;max-width:100%}
 </style>
 </head>
 
@@ -489,6 +496,7 @@ footer strong {color:var(--white)}
     <a href="index.html">Home</a><a href="news.html">News</a><a href="rumors.html">Rumors</a>
     <a href="federazione.html?fed=wwe">WWE / NXT</a><a href="federazione.html?fed=aew">AEW</a><a href="federazione.html?fed=aaa">AAA</a><a href="federazione.html?fed=njpw">NJPW</a>
     <a href="risultati.html">Risultati</a><a href="calendario.html">Calendario</a><a href="atleti.html">Atleti</a>
+    <a href="pronostici.html">Pronostici PLE</a>
     <a href="redazione.html" id="editor-link" hidden>Redazione</a>
   </nav>
 </header>
@@ -609,6 +617,14 @@ footer strong {color:var(--white)}
     <div class="calendar-toolbar"><button class="btn secondary" id="month-prev" aria-label="Mese precedente">‹</button><strong id="month-label"></strong><button class="btn secondary" id="month-next" aria-label="Mese successivo">›</button></div>
     <div id="calendar-grid" class="calendar-grid"></div><p class="news-date">Seleziona un giorno. Le date del calendario sono in ora italiana.</p><div id="day-events"></div><p class="news-date" id="calendar-note"></p><a class="btn secondary" id="all-calendar-link" href="calendario.html">Calendario completo</a>
   </section>
+  <section class="section" id="pronostici">
+    <div class="section-head"><h2>Pronostici PLE</h2><span>LA COMMUNITY DECIDE</span></div>
+    <a class="ple-home-card" id="ple-home-link" href="pronostici.html">
+      <div class="ple-home-poster" id="ple-home-poster">PRONOSTICI PLE</div>
+      <div class="ple-home-body"><small id="ple-home-status">COMMUNITY</small><strong id="ple-home-name">Chi vincerà?</strong><span id="ple-home-date">Vota senza registrazione</span><span class="ple-home-cta">Scopri i pronostici →</span></div>
+    </a>
+    <p class="ple-home-credit" id="ple-home-credit" hidden></p>
+  </section>
   <section class="section" id="atleti">
     <div class="section-head">
       <h2>Atleti</h2>
@@ -649,7 +665,8 @@ footer strong {color:var(--white)}
     <input id="password" type="password"
       autocomplete="current-password" required>
 
-    <button class="btn" id="submit-login" type="submit">
+    <div id="editor-captcha"></div>
+    <button class="btn" id="submit-login" type="submit" disabled>
       Accedi
     </button>
 
@@ -669,6 +686,7 @@ footer strong {color:var(--white)}
 <dialog id="search-dialog"><div class="dialog-top"><button class="btn secondary" id="close-search">Chiudi</button></div><h2>Cerca in HEELSHOOT</h2><input id="global-query" type="search" placeholder="Nome atleta, parola o argomento" aria-label="Ricerca globale"><p id="global-count" class="news-date" aria-live="polite"></p><div id="global-results"></div></dialog>
 <script src="roster-data.js"></script><script src="eventi-data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 
 <script>
 const SUPABASE_URL =
@@ -1151,8 +1169,8 @@ function updateAuth(session) {
 
   const isEditor = currentUser?.id === EDITOR_ID;
 
-  $("login-button").hidden = Boolean(currentUser);
-  $("logout-button").hidden = !currentUser;
+  $("login-button").hidden = isEditor;
+  $("logout-button").hidden = !isEditor;
   $("preview-banner").hidden = !isEditor;
   $("editor-link").hidden = true; // Pannello redazionale rinviato.
 
@@ -1178,10 +1196,44 @@ function updateAuth(session) {
   loadNews();
 }
 
+let editorWidget = null;
+let editorCaptchaToken = "";
+let editorBusy = false;
+let editorChallengeRun = 0;
+function editorCaptchaState(token = "") {
+  editorCaptchaToken = token;
+  $("submit-login").disabled = editorBusy || !token;
+}
+function removeEditorCaptcha() {
+  editorChallengeRun++;
+  editorCaptchaState();
+  if (editorWidget !== null && window.turnstile) window.turnstile.remove(editorWidget);
+  editorWidget = null;
+}
+async function startEditorCaptcha() {
+  removeEditorCaptcha();
+  const run = editorChallengeRun;
+  $("login-message").textContent = "Caricamento verifica di sicurezza…";
+  for (let i=0; i<80 && !window.turnstile; i++) await new Promise(r=>setTimeout(r,150));
+  if (run !== editorChallengeRun || !$("login-dialog").open) return;
+  if (!window.turnstile) {
+    $("login-message").textContent = "Verifica non disponibile. Ricarica la pagina o controlla il blocco dei contenuti.";
+    return;
+  }
+  try {
+    editorWidget = window.turnstile.render("#editor-captcha", {
+      sitekey:"0x4AAAAAAGnr6i7cvpEEN3SI", theme:"dark", size:"flexible", language:"it",
+      callback:token=>{editorCaptchaState(token); if(!editorBusy) $("login-message").textContent="";},
+      "expired-callback":()=>{editorCaptchaState(); if(!editorBusy) $("login-message").textContent="Verifica scaduta: attendi la nuova verifica.";},
+      "error-callback":()=>{editorCaptchaState(); if(!editorBusy) $("login-message").textContent="Verifica non riuscita. Riprova o riapri il login.";}
+    });
+  } catch(e) { $("login-message").textContent="Impossibile avviare la verifica. Ricarica la pagina."; }
+}
 $("login-button").onclick = () => {
-  $("login-message").textContent = "";
   $("login-dialog").showModal();
+  startEditorCaptcha();
 };
+$("login-dialog").addEventListener("close",removeEditorCaptcha);
 
 $("close-login").onclick = () => $("login-dialog").close();
 
@@ -1200,13 +1252,16 @@ $("login-form").addEventListener("submit",async event => {
     return;
   }
 
+  if (editorBusy || !editorCaptchaToken) return;
+  editorBusy = true;
   $("submit-login").disabled = true;
   $("login-message").textContent = "Accesso in corso...";
 
   try {
     const {data,error} = await db.auth.signInWithPassword({
       email:$("email").value.trim(),
-      password:$("password").value
+      password:$("password").value,
+      options:{captchaToken:editorCaptchaToken}
     });
 
     if (error) throw error;
@@ -1226,10 +1281,12 @@ $("login-form").addEventListener("submit",async event => {
 
   } catch(error) {
     $("login-message").textContent =
-      "Accesso non riuscito. Controlla email e password.";
+      "Accesso non riuscito. Controlla le credenziali e ripeti la verifica di sicurezza.";
   } finally {
     $("password").value = "";
-    $("submit-login").disabled = false;
+    editorBusy = false;
+    editorCaptchaState();
+    if ($("login-dialog").open && editorWidget !== null && window.turnstile) window.turnstile.reset(editorWidget);
   }
 });
 
@@ -1323,7 +1380,7 @@ if (
 const norm = v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const fedLabel=selectedFed.toUpperCase();
 function setupRoute(){
- const show={index:['news','federazioni','rumors','risultati','calendario','atleti'],news:['news'],rumors:['news'],federazione:['news','calendario','atleti','risultati'],risultati:['risultati'],calendario:['calendario'],atleti:['atleti']}[route]||['news'];
+ const show={index:['news','federazioni','rumors','risultati','calendario','pronostici','atleti'],news:['news'],rumors:['news'],federazione:['news','calendario','atleti','risultati'],risultati:['risultati'],calendario:['calendario'],atleti:['atleti']}[route]||['news'];
  document.querySelector('.hero').hidden=!isHome;
  document.querySelectorAll('main > section.section').forEach(e=>e.hidden=!show.includes(e.id));
  $('news-filters').hidden=isHome;
@@ -1354,7 +1411,29 @@ function moveMonth(n){monthDate=new Date(Date.UTC(monthDate.getUTCFullYear(),mon
 $('month-prev').onclick=()=>moveMonth(-1);$('month-next').onclick=()=>moveMonth(1);
 function renderResults(){const root=$('results-board');root.replaceChildren();let rows=resultsData.filter(r=>!isFed||r.federation.toLowerCase()===selectedFed).sort((a,b)=>b.event_date.localeCompare(a.event_date));if(isHome)rows=rows.slice(0,3);if(!rows.length)root.append(element('p','notice','Nessun risultato verificato per questa selezione.'));for(const r of rows){const box=element('article','result-event');box.append(element('h3','',r.federation+' · '+r.title+' · '+r.event_date.split('-').reverse().join('/')));const table=element('table','results-table');const tr=element('tr');for(const h of ['Match','Vincitore','Cambio cintura'])tr.append(element('th','',h));table.append(tr);for(const match of r.matches||[]){const row=element('tr');for(const x of [match.match,match.winner,match.title_change||'Non indicato'])row.append(element('td','',x));table.append(row);}box.append(table);const a=linkTo('Fonte ufficiale',r.source_url);a.target='_blank';a.rel='noopener noreferrer';box.append(a);root.append(box);}}
 async function loadSchedules(){if(!db)return;try{const [e,r]=await Promise.all([db.from('heelshoot_events').select('federation,title,starts_at,local_tz,city,source_url,time_kind').order('starts_at'),db.from('heelshoot_event_results').select('federation,title,event_date,source_url,matches').order('event_date',{ascending:false})]);if(!e.error){eventsData=e.data||[];dataOrigin='Calendario Supabase · eventi verificati inseriti dalla redazione.';}if(!r.error)resultsData=r.data||[];renderCalendar();renderResults();}catch(e){console.warn('Calendario: dati iniziali',e);}}
-setupRoute();renderRoster();renderCalendar();renderResults();loadSchedules();
+async function loadPleHome(){
+  if(!isHome || !db) return;
+  try{
+    const {data,error}=await db.rpc("heelshoot_ple_predictions");
+    if(error) throw error;
+    const upcoming=(Array.isArray(data)?data:[]).filter(e=>Date.parse(e.starts_at)>Date.parse(e.server_time)).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
+    const e=upcoming[0];
+    const box=$("ple-home-poster"), credit=$("ple-home-credit");
+    box.textContent="PRONOSTICI PLE";credit.replaceChildren();credit.hidden=true;
+    if(!e){$("ple-home-name").textContent="Chi vincerà?";$("ple-home-status").textContent="COMMUNITY";$("ple-home-date").textContent="In attesa del prossimo PLE";$("ple-home-link").href="pronostici.html";return;}
+    $("ple-home-link").href="pronostici.html?event="+encodeURIComponent(e.id);
+    $("ple-home-name").textContent=e.name;
+    $("ple-home-status").textContent=e.voting_open?(e.matches||[]).length?"VOTAZIONI APERTE":"MATCH IN ATTESA":"VOTAZIONI TERMINATE";
+    $("ple-home-date").textContent=formatTime(e.starts_at,"Europe/Rome");
+    const poster=safeUrl(e.poster_url);
+    if(poster && e.poster_credit && safeUrl(e.poster_source_url)){
+      const img=element("img");img.src=poster;img.alt="Locandina di "+e.name;img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>{box.textContent="PRONOSTICI PLE";credit.hidden=true;};box.replaceChildren(img);
+      credit.textContent=e.poster_credit+" · ";const a=element("a","","Fonte locandina");a.href=safeUrl(e.poster_source_url);a.target="_blank";a.rel="noopener noreferrer";credit.append(a);credit.hidden=false;
+    }
+  }catch(e){$("ple-home-status").textContent="PRONOSTICI";$("ple-home-date").textContent="Apri la pagina dei pronostici";console.warn("Pronostici:",e);}
+}
+setupRoute();renderRoster();renderCalendar();renderResults();loadSchedules();loadPleHome();
+if(isHome) setInterval(()=>{if(!document.hidden)loadPleHome();},60000);
 
 </script>
 
