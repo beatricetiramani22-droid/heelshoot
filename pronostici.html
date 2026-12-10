@@ -5,6 +5,27 @@
 <title>HEELSHOOT | Pronostici PLE</title>
 <style>
 :root{--red:#e3222b;--panel:#191919;--line:#393939;--muted:#bbb}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:#f5f5f5;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at left center,rgba(15,95,255,.85),rgba(15,95,255,.48) 30%,transparent 62%),radial-gradient(ellipse at right center,rgba(255,20,45,.85),rgba(255,20,45,.48) 30%,transparent 62%),#17191e;background-attachment:fixed}a{color:inherit}header{background:#111;border-bottom:1px solid var(--line)}.top{max-width:1180px;padding:22px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{font-weight:1000;font-size:38px;letter-spacing:-2px;text-decoration:none}.logo span{color:var(--red)}.tagline{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:5px}.back{font-size:12px;font-weight:bold;text-decoration:none;border:1px solid #444;padding:12px}main{max-width:1000px;margin:32px auto;padding:0 20px}h1{font-size:clamp(28px,5vw,45px);letter-spacing:-1px;margin:0 0 10px}.intro{color:#ddd;line-height:1.55}.kicker{color:#ff737a;font-size:11px;letter-spacing:2px;font-weight:bold}.event{background:#101010;border:1px solid #444;margin:24px 0;padding:20px;scroll-margin-top:16px}.eventhead{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:20px;align-items:center}.poster{aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:linear-gradient(125deg,#142c53,#181818,#502029);font-weight:bold;text-align:center}.poster img{width:100%;height:100%;object-fit:contain;background:#101010}.credit{font-size:11px;color:#bbb;overflow-wrap:anywhere;line-height:1.5}.event h2{margin:8px 0;font-size:clamp(22px,4vw,32px)}.muted{color:#bbb;font-size:13px;line-height:1.5}.timer{font-weight:bold;color:#ff9da1;font-variant-numeric:tabular-nums;margin:12px 0}.match{border:1px solid var(--line);background:var(--panel);margin:18px 0;padding:16px}.match h3{margin:0 0 8px;line-height:1.3}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:14px 0}.option{min-width:0;background:#101010;border:1px solid #444;padding:10px;display:grid;gap:10px;align-content:start;text-align:center}.option.selected{border:2px solid #548eff;padding:9px}.option.winner{border-color:#68c789}.photo{width:100%;max-width:105px;aspect-ratio:3/4;object-fit:contain;justify-self:center;background:#202020}.initial{width:100%;max-width:105px;aspect-ratio:3/4;display:grid;place-items:center;justify-self:center;background:linear-gradient(135deg,#203456,#352128);font-size:26px;font-weight:bold}.option strong{overflow-wrap:anywhere}.percent{font-size:25px;font-weight:bold;font-variant-numeric:tabular-nums}.track{height:6px;border-radius:4px;background:#333;overflow:hidden}.track span{display:block;height:100%;background:#e3222b}.btn{border:1px solid #555;background:#232323;color:#fff;padding:11px;font-weight:bold;cursor:pointer;font-size:13px}.btn:not(:disabled):hover,.btn:focus-visible{border-color:#ff737a}.btn:disabled{opacity:.55;cursor:default}.option.selected .btn{background:#254c87}.winner-label{color:#91dca8;font-weight:bold;font-size:12px}.notice{padding:16px;background:#191919;border-left:3px solid var(--red);line-height:1.6}.message{color:#ddd;min-height:1.4em;font-size:13px}.archive-title{border-bottom:2px solid var(--red);padding-bottom:10px;font-size:19px;margin-top:35px}dialog{background:#191919;color:white;border:1px solid #555;width:min(440px,94vw);padding:20px}dialog::backdrop{background:#000b}#captcha-box{min-height:65px;margin:15px 0}footer{margin-top:50px;padding:24px;text-align:center;color:#bbb;background:#111;border-top:1px solid #444;font-size:12px}@media(max-width:600px){main{padding:0 12px}.event{padding:12px}.eventhead{grid-template-columns:1fr}.poster{max-width:300px}.logo{font-size:30px}.options{grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr))}.match{padding:10px}}
+
+/* Card compatte: due incontri per riga su schermi ampi. */
+main{max-width:1180px}
+.matches-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px;align-items:stretch}
+.match{min-width:0;margin:0;padding:14px;display:flex;flex-direction:column}
+.match h3{font-size:16px;overflow-wrap:anywhere;text-align:center}
+.match>.muted{text-align:center}
+.match>.muted:last-child{margin-top:auto}
+.options{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:8px;margin:12px 0}
+.option{flex:1 1 90px;max-width:140px;padding:8px;gap:7px;grid-template-rows:auto minmax(2.4em,auto) auto auto auto;align-content:stretch}
+.option.selected{padding:7px}
+.option strong{font-size:13px;line-height:1.2;align-self:center}
+.photo,.initial{width:100%;max-width:76px;aspect-ratio:3/4;object-fit:contain;object-position:center}
+.initial{font-size:23px}
+.percent{font-size:20px}
+.option .muted{font-size:11px}
+.option .btn{font-size:12px;padding:8px 4px;min-height:44px;background:#a71922;align-self:end}
+.option.selected .btn{background:#254c87}
+.versus{align-self:center;flex:0 0 20px;text-align:center;color:#ff737a;font-size:12px;font-weight:900}
+@media(max-width:759px){.matches-grid{grid-template-columns:minmax(0,1fr);gap:12px}.match{padding:10px}}
+@media(max-width:350px){.options{gap:5px}.option{flex-basis:76px}.versus{flex-basis:16px}}
 </style>
 </head>
 <body>
@@ -33,10 +54,12 @@ function eventCard(e){
  const info=el('div');info.append(el('div','kicker',e.federation),el('h2','',e.name),el('div','muted',dateFmt.format(new Date(e.starts_at))+' · ora italiana'+(e.venue?' · '+e.venue:'')));
  const timer=el('div','timer');timer.dataset.event=e.id;info.append(timer,el('div','muted','Chiusura: '+dateFmt.format(new Date(e.voting_closes_at))));head.append(art,info);card.append(head);
  if(!(e.matches||[]).length)card.append(el('p','notice','Match non ancora inseriti.'));
+ const matchesGrid=el('div','matches-grid');
  for(const m of e.matches||[]){
   const match=el('article','match');match.append(el('h3','',m.match_name));if(m.championship)match.append(el('div','muted',m.championship));
   const opts=el('div','options');
-  for(const o of m.options||[]){
+  for(const [optionIndex,o] of (m.options||[]).entries()){
+   if((m.options||[]).length===2&&optionIndex===1){const vs=el('span','versus','VS');vs.setAttribute('aria-hidden','true');opts.append(vs);}
    const chosen=m.my_vote===o.id;const item=el('div','option'+(chosen?' selected':'')+(o.is_winner?' winner':''));
    // Le foto degli atleti sono visualizzate solo se inserite dalla redazione con diritti verificati.
    const photo=url(o.photo_url);if(photo){const img=el('img','photo');img.src=photo;img.alt=o.wrestler_name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.replaceWith(fallbackPhoto(o.wrestler_name));item.append(img);}else item.append(fallbackPhoto(o.wrestler_name));
@@ -45,8 +68,9 @@ function eventCard(e){
    if(o.is_winner)item.append(el('div','winner-label','VINCITORE UFFICIALE'));
    const b=el('button','btn',chosen?'✓ Il tuo voto':'Vota');b.type='button';b.dataset.voteEvent=e.id;b.dataset.chosen=String(chosen);b.setAttribute('aria-pressed',String(chosen));b.disabled=!open(e)||chosen||busy||(m.options||[]).length<2;b.dataset.validOptions=String((m.options||[]).length>=2);b.onclick=()=>beginVote(e,m,o);item.append(b);opts.append(item);
   }
-  match.append(opts,el('div','muted',Number(m.total_votes||0)+' voti della community'));card.append(match);
+  match.append(opts,el('div','muted',Number(m.total_votes||0)+' voti della community'));matchesGrid.append(match);
  }
+ if(matchesGrid.childElementCount)card.append(matchesGrid);
  return card;
 }
 function render(){const u=$('upcoming'),a=$('archive');u.replaceChildren();a.replaceChildren();const upcoming=events.filter(e=>Date.parse(e.starts_at)>now()).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));const past=events.filter(e=>Date.parse(e.starts_at)<=now()).sort((a,b)=>Date.parse(b.starts_at)-Date.parse(a.starts_at));if(!upcoming.length)u.append(el('p','notice','Nessun prossimo PLE disponibile.'));for(const e of upcoming)u.append(eventCard(e));for(const e of past)a.append(eventCard(e));$('archive-title').hidden=!past.length;tick();if(firstRender){firstRender=false;if(selectedEvent)document.getElementById('event-'+selectedEvent)?.scrollIntoView();}}
