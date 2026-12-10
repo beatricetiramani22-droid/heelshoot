@@ -179,7 +179,7 @@ h1 {
 
 .federations {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,1fr);
   gap:12px;
 }
 
@@ -494,7 +494,7 @@ footer strong {color:var(--white)}
   </div>
   <nav id="main-nav" hidden>
     <a href="index.html">Home</a><a href="news.html">News</a><a href="rumors.html">Rumors</a>
-    <a href="federazione.html?fed=wwe">WWE / NXT</a><a href="federazione.html?fed=aew">AEW</a><a href="federazione.html?fed=aaa">AAA</a><a href="federazione.html?fed=njpw">NJPW</a>
+    <a href="federazione.html?fed=wwe">WWE / NXT</a><a href="federazione.html?fed=aew">AEW</a><a href="federazione.html?fed=aaa">AAA</a>
     <a href="risultati.html">Risultati</a><a href="calendario.html">Calendario</a><a href="atleti.html">Atleti</a>
     <a href="pronostici.html">Pronostici PLE</a>
     <a href="redazione.html" id="editor-link" hidden>Redazione</a>
@@ -532,7 +532,6 @@ footer strong {color:var(--white)}
         <option value="wwe">WWE / NXT</option>
         <option value="aew">AEW</option>
         <option value="aaa">AAA</option>
-        <option value="njpw">NJPW</option>
         <option value="other">Altre federazioni</option>
       </select>
 
@@ -583,9 +582,6 @@ footer strong {color:var(--white)}
         AAA<small>LUCHA LIBRE</small>
       </a>
 
-      <a class="federation" href="federazione.html?fed=njpw">
-        NJPW<small>NEW JAPAN</small>
-      </a>
     </div>
   </section>
 
@@ -634,7 +630,7 @@ footer strong {color:var(--white)}
     <a class="card" id="roster-home-link" href="atleti.html" style="display:block">
       <small>ROSTER</small>
       <h3>Esplora tutti gli atleti</h3>
-      <p>WWE, AEW, AAA e NJPW. Foto, profili, roster e statistiche.</p>
+      <p>WWE (NXT incluso), AEW e AAA. Foto, profili, roster e statistiche.</p>
     </a>
     <div id="roster-browser" hidden><input id="roster-search" type="search" placeholder="Cerca atleta" aria-label="Cerca atleta"><div id="roster-board"></div></div>
   </section>
@@ -701,7 +697,7 @@ const EDITOR_ID =
 const PAGE_SIZE = 24;
 const route = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/,'');
 const requestedFed = new URLSearchParams(location.search).get('fed') || 'wwe';
-const selectedFed = ['wwe','aew','aaa','njpw'].includes(requestedFed) ? requestedFed : 'wwe';
+const selectedFed = ['wwe','aew','aaa'].includes(requestedFed) ? requestedFed : 'wwe';
 const isHome = route === 'index';
 const isFed = route === 'federazione';
 
@@ -738,9 +734,18 @@ function normalizeFederation(value) {
   if (name.includes("wwe") || name.includes("nxt")) return "wwe";
   if (name.includes("aew") || name.includes("all elite")) return "aew";
   if (name.includes("aaa")) return "aaa";
-  if (name.includes("njpw") || name.includes("new japan")) return "njpw";
+  if (name.includes("njpw") || /new[\s_-]+japan/.test(name)) return "njpw";
 
   return "other";
+}
+
+function excludedFederation(value) {
+  return normalizeFederation(value) === "njpw";
+}
+
+function excludedArticle(article, map = promotions) {
+  const p = map.get(article.promotion_id);
+  return excludedFederation([p?.slug,p?.name].filter(Boolean).join(" "));
 }
 
 function federationName(article) {
@@ -1065,7 +1070,7 @@ async function loadNews() {
 
     if (sequence !== loadSequence) return;
 
-    articles = collected;
+    articles = collected.filter(article => !excludedArticle(article,nextPromotions));
     promotions = nextPromotions;
 
     renderAll();
@@ -1119,6 +1124,7 @@ async function openArticle(id) {
 
     if (sequence !== detailSequence) return;
     if (error) throw error;
+    if (excludedArticle(article)) throw new Error("Federazione non disponibile.");
 
     const container = $("article-content");
 
@@ -1396,27 +1402,27 @@ $('back-top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 window.addEventListener('scroll',()=>{$('back-top').hidden=window.scrollY<350;},{passive:true});
 function linkTo(label,url){const a=element('a','btn secondary',label);a.href=url;return a;}
 function athleteCard(a){const card=element('a','mini-athlete');card.href='atleta.html?id='+encodeURIComponent(a.id);const photo=element('div','athlete-photo');const fallback=()=>photo.replaceChildren(element('span','',a.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('')));if(a.photo&&safeUrl(a.photo)){const img=element('img');img.src=a.photo;img.alt=a.name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=fallback;photo.append(img);}else fallback();card.append(photo,element('strong','',a.name),element('small','news-date',a.federation+' · '+a.roster),element('small','status '+a.status,({active:'Attivo',injured:'Infortunato',inactive:'Inattivo',unknown:'Stato da verificare'})[a.status]||'Stato da verificare'));return card;}
-function renderRoster(){const board=$('roster-board');board.replaceChildren();if(isHome)return;const q=norm($('roster-search').value);for(const section of rosterSections){if(isFed&&section.federation.toLowerCase()!==selectedFed)continue;const list=rosterEntries.filter(x=>x.federation===section.federation&&x.roster===section.roster&&norm(x.name).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'it'));if(q&&!list.length)continue;const block=element('section','roster-section');block.append(element('h3','',section.federation===section.roster?section.federation:section.federation+' · '+section.roster));const source=linkTo('Fonte roster',section.source);source.target='_blank';source.rel='noopener noreferrer';block.append(source);const grid=element('div','athlete-grid');for(const a of list)grid.append(athleteCard(a));block.append(grid);if(!list.length)block.append(element('p','notice','Roster non ancora inserito.'));board.append(block);}}
+function renderRoster(){const board=$('roster-board');board.replaceChildren();if(isHome)return;const q=norm($('roster-search').value);for(const section of rosterSections){if(excludedFederation(section.federation))continue;if(isFed&&section.federation.toLowerCase()!==selectedFed)continue;const list=rosterEntries.filter(x=>x.federation===section.federation&&x.roster===section.roster&&norm(x.name).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'it'));if(q&&!list.length)continue;const block=element('section','roster-section');block.append(element('h3','',section.federation===section.roster?section.federation:section.federation+' · '+section.roster));const source=linkTo('Fonte roster',section.source);source.target='_blank';source.rel='noopener noreferrer';block.append(source);const grid=element('div','athlete-grid');for(const a of list)grid.append(athleteCard(a));block.append(grid);if(!list.length)block.append(element('p','notice','Roster non ancora inserito.'));board.append(block);}}
 $('roster-search').oninput=renderRoster;
-function renderGlobal(){const query=norm($('global-query').value.trim());const root=$('global-results');root.replaceChildren();if(!query){$('global-count').textContent='Cerca tra notizie e schede atleti.';return;}const foundAthletes=rosterEntries.filter(a=>norm([a.name,a.federation,a.roster].join(' ')).includes(query));const foundNews=articles.filter(a=>norm([a.title,a.summary,a.content,federationName(a)].join(' ')).includes(query));$('global-count').textContent=foundNews.length+' articoli · '+foundAthletes.length+' schede atleti';root.append(element('h3','','Atleti'));const grid=element('div','athlete-grid');for(const a of foundAthletes)grid.append(athleteCard(a));root.append(grid);root.append(element('h3','','Articoli'));for(const a of foundNews){const b=element('button','search-result',a.title);b.onclick=()=>{$('search-dialog').close();openArticle(a.id);};root.append(b);}}
+function renderGlobal(){const query=norm($('global-query').value.trim());const root=$('global-results');root.replaceChildren();if(!query){$('global-count').textContent='Cerca tra notizie e schede atleti.';return;}const foundAthletes=rosterEntries.filter(a=>!excludedFederation(a.federation)&&norm([a.name,a.federation,a.roster].join(' ')).includes(query));const foundNews=articles.filter(a=>norm([a.title,a.summary,a.content,federationName(a)].join(' ')).includes(query));$('global-count').textContent=foundNews.length+' articoli · '+foundAthletes.length+' schede atleti';root.append(element('h3','','Atleti'));const grid=element('div','athlete-grid');for(const a of foundAthletes)grid.append(athleteCard(a));root.append(grid);root.append(element('h3','','Articoli'));for(const a of foundNews){const b=element('button','search-result',a.title);b.onclick=()=>{$('search-dialog').close();openArticle(a.id);};root.append(b);}}
 $('global-search-button').onclick=()=>{$('search-dialog').showModal();$('global-query').focus();renderGlobal();};$('close-search').onclick=()=>$('search-dialog').close();$('global-query').oninput=renderGlobal;
 let eventsData=initialEvents,resultsData=initialResults;
 let dataOrigin='Dati iniziali verificati il 9 dicembre 2026; aggiornamento manuale.';
 const dateKey=(date,tz='Europe/Rome')=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(date));const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
 const todayKey=dateKey(new Date());let chosenDay=todayKey;let monthDate=new Date(todayKey.slice(0,7)+'-01T12:00:00Z');
-const eventFilter=()=>eventsData.filter(e=>!isFed||e.federation.toLowerCase()===selectedFed);
+const eventFilter=()=>eventsData.filter(e=>!excludedFederation(e.federation)&&(!isFed||e.federation.toLowerCase()===selectedFed));
 function formatTime(date,tz){return new Intl.DateTimeFormat('it-IT',{timeZone:tz,weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'short'}).format(new Date(date));}
 function renderCalendar(){const root=$('calendar-grid');root.replaceChildren();const year=monthDate.getUTCFullYear(),m=monthDate.getUTCMonth();$('month-label').textContent=new Intl.DateTimeFormat('it-IT',{month:'long',year:'numeric',timeZone:'UTC'}).format(monthDate);for(const d of ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'])root.append(element('div','weekday',d));const offset=(new Date(Date.UTC(year,m,1)).getUTCDay()+6)%7;for(let i=0;i<offset;i++)root.append(element('div'));const days=new Date(Date.UTC(year,m+1,0)).getUTCDate();const events=eventFilter();for(let day=1;day<=days;day++){const key=year+'-'+String(m+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');const n=events.filter(e=>dateKey(e.starts_at)===key).length;const b=element('button','calendar-day'+(n?' has-event':'')+(key===chosenDay?' selected-day':''),String(day));if(n)b.append(element('small','',n+' '+(n===1?'evento':'eventi')));b.setAttribute('aria-pressed',String(key===chosenDay));b.onclick=()=>{chosenDay=key;renderCalendar();};root.append(b);}const list=$('day-events');list.replaceChildren();list.append(element('h3','',new Intl.DateTimeFormat('it-IT',{dateStyle:'full',timeZone:'UTC'}).format(new Date(chosenDay+'T12:00:00Z'))));const items=events.filter(e=>dateKey(e.starts_at)===chosenDay).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));if(!items.length)list.append(element('p','notice','Nessun evento verificato per questa data.'));for(const e of items){const card=element('article','event-row');card.append(element('small','badge badge-fed',e.federation),element('h3','',e.title),element('p','news-date',e.city+' · '+e.time_kind),element('p','','Italia: '+formatTime(e.starts_at,'Europe/Rome')),element('p','','Locale: '+formatTime(e.starts_at,e.local_tz)));const a=linkTo('Fonte ufficiale',e.source_url);a.target='_blank';a.rel='noopener noreferrer';card.append(a);list.append(card);}$('calendar-note').textContent=dataOrigin+' Gli orari in biglietteria non coincidono necessariamente con quelli TV.';}
 function moveMonth(n){monthDate=new Date(Date.UTC(monthDate.getUTCFullYear(),monthDate.getUTCMonth()+n,1,12));chosenDay=monthDate.toISOString().slice(0,10);renderCalendar();}
 $('month-prev').onclick=()=>moveMonth(-1);$('month-next').onclick=()=>moveMonth(1);
-function renderResults(){const root=$('results-board');root.replaceChildren();let rows=resultsData.filter(r=>!isFed||r.federation.toLowerCase()===selectedFed).sort((a,b)=>b.event_date.localeCompare(a.event_date));if(isHome)rows=rows.slice(0,3);if(!rows.length)root.append(element('p','notice','Nessun risultato verificato per questa selezione.'));for(const r of rows){const box=element('article','result-event');box.append(element('h3','',r.federation+' · '+r.title+' · '+r.event_date.split('-').reverse().join('/')));const table=element('table','results-table');const tr=element('tr');for(const h of ['Match','Vincitore','Cambio cintura'])tr.append(element('th','',h));table.append(tr);for(const match of r.matches||[]){const row=element('tr');for(const x of [match.match,match.winner,match.title_change||'Non indicato'])row.append(element('td','',x));table.append(row);}box.append(table);const a=linkTo('Fonte ufficiale',r.source_url);a.target='_blank';a.rel='noopener noreferrer';box.append(a);root.append(box);}}
+function renderResults(){const root=$('results-board');root.replaceChildren();let rows=resultsData.filter(r=>!excludedFederation(r.federation)&&(!isFed||r.federation.toLowerCase()===selectedFed)).sort((a,b)=>b.event_date.localeCompare(a.event_date));if(isHome)rows=rows.slice(0,3);if(!rows.length)root.append(element('p','notice','Nessun risultato verificato per questa selezione.'));for(const r of rows){const box=element('article','result-event');box.append(element('h3','',r.federation+' · '+r.title+' · '+r.event_date.split('-').reverse().join('/')));const table=element('table','results-table');const tr=element('tr');for(const h of ['Match','Vincitore','Cambio cintura'])tr.append(element('th','',h));table.append(tr);for(const match of r.matches||[]){const row=element('tr');for(const x of [match.match,match.winner,match.title_change||'Non indicato'])row.append(element('td','',x));table.append(row);}box.append(table);const a=linkTo('Fonte ufficiale',r.source_url);a.target='_blank';a.rel='noopener noreferrer';box.append(a);root.append(box);}}
 async function loadSchedules(){if(!db)return;try{const [e,r]=await Promise.all([db.from('heelshoot_events').select('federation,title,starts_at,local_tz,city,source_url,time_kind').order('starts_at'),db.from('heelshoot_event_results').select('federation,title,event_date,source_url,matches').order('event_date',{ascending:false})]);if(!e.error){eventsData=e.data||[];dataOrigin='Calendario Supabase · eventi verificati inseriti dalla redazione.';}if(!r.error)resultsData=r.data||[];renderCalendar();renderResults();}catch(e){console.warn('Calendario: dati iniziali',e);}}
 async function loadPleHome(){
   if(!isHome || !db) return;
   try{
     const {data,error}=await db.rpc("heelshoot_ple_predictions");
     if(error) throw error;
-    const upcoming=(Array.isArray(data)?data:[]).filter(e=>Date.parse(e.starts_at)>Date.parse(e.server_time)).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
+    const upcoming=(Array.isArray(data)?data:[]).filter(e=>!excludedFederation(e.federation)&&Date.parse(e.starts_at)>Date.parse(e.server_time)).sort((a,b)=>Date.parse(a.starts_at)-Date.parse(b.starts_at));
     const e=upcoming[0];
     const box=$("ple-home-poster"), credit=$("ple-home-credit");
     box.textContent="PRONOSTICI PLE";credit.replaceChildren();credit.hidden=true;
