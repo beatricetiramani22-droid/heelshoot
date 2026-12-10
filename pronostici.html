@@ -123,7 +123,7 @@ function eventCard(e){
  const perth=isPerth(e);
  const posterPaths=perth?localImages('wrestlepalooza-perth'):[];
  if(pic&&source&&e.poster_credit)posterPaths.push(pic);
- if(perth)posterPaths.push('https://dynamicmedia.livenationinternational.com/o/c/n/8ddd8442-7aa7-4e5d-b168-93f0f3ec2bb6.jpg?format=webp&quality=75&width=1920');
+if(perth)posterPaths.unshift('https://www.wwe.com/f/styles/wwe_16_9_l/public/2026/12/CS-070072_LVE_Wrestlepalooza_1920x1080_THREADS_v3.jpg');
  if(posterPaths.length){
    const image=el('img');image.alt='Locandina di '+e.name;image.loading='lazy';image.referrerPolicy='no-referrer';
    const credit=el('p','credit');
