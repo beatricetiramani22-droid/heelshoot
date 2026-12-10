@@ -26,6 +26,8 @@ main{max-width:1180px}
 .versus{align-self:center;flex:0 0 20px;text-align:center;color:#ff737a;font-size:12px;font-weight:900}
 @media(max-width:759px){.matches-grid{grid-template-columns:minmax(0,1fr);gap:12px}.match{padding:10px}}
 @media(max-width:350px){.options{gap:5px}.option{flex-basis:76px}.versus{flex-basis:16px}}
+
+.portrait-wrap{width:100%;display:flex;align-items:flex-start;justify-content:center;min-height:102px;gap:4px}.portrait-wrap .photo,.portrait-wrap .initial{max-width:76px;height:102px;width:100%;aspect-ratio:3/4;object-fit:contain;object-position:center}.team-portraits .team-member{width:50%;min-width:0;display:grid;justify-items:center;gap:3px}.team-portraits .photo,.team-portraits .initial{height:74px;max-width:55px}.team-name{font-size:10px;overflow-wrap:anywhere;line-height:1.15}.match-credits{margin-top:8px;font-size:10px;text-align:left}.match-credits summary{cursor:pointer}.match-credits div{margin-top:4px}.poster{padding:10px}.poster:has(img){padding:0}
 </style>
 </head>
 <body>
@@ -33,6 +35,7 @@ main{max-width:1180px}
 <main><div class="kicker">THE COMMUNITY PREDICTS</div><h1>Pronostici PLE</h1><p class="intro">Scegli chi vincerà ogni match. Vota gratis, senza registrarti, e cambia la tua scelta fino a 10 minuti prima dell'inizio ufficiale dell'evento. Le percentuali rappresentano i voti reali della community.</p><p class="muted">Un voto per sessione anonima e per match. Non cancellare i dati del browser se vuoi conservare le tue scelte. Nessuna scommessa o premio.</p><p class="message" id="message" role="status" aria-live="polite"></p><div id="upcoming" aria-label="Prossimi PLE"></div><h2 class="archive-title" id="archive-title" hidden>Archivio pronostici</h2><div id="archive"></div></main>
 <dialog id="captcha-dialog"><h2>Verifica di sicurezza</h2><p class="muted">Completa la verifica per votare senza account personale.</p><div id="captcha-box"></div><p id="captcha-message" class="message" role="status"></p><button id="cancel" class="btn">Annulla</button><button id="confirm" class="btn" disabled>Conferma voto</button></dialog>
 <footer>HEELSHOOT · THE UNFILTERED SIDE OF WRESTLING</footer>
+<script src="roster-data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
@@ -46,11 +49,50 @@ const dateFmt=new Intl.DateTimeFormat('it-IT',{dateStyle:'full',timeStyle:'short
 const now=()=>Date.now()+offset;
 function open(e){return serverClockReady && e.voting_open && now()<Date.parse(e.voting_closes_at);}
 function fallbackPhoto(name){return el('div','initial',name.split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase());}
+function externalLink(label,href){const a=el('a','',label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
+// Ritratti di riferimento selezionati senza cintura; diritti di riutilizzo da verificare.
+const normalizeName = name => String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const initialWwePortraits = {
+  "samizayn": "https://www.thesmackdownhotel.com/images/wrestling/wrestlers/full-body/sami-zayn.png",
+  "kevinowens": "https://www.thesmackdownhotel.com/images/wrestling/wrestlers/full-body/kevin-owens.png",
+  "tiffanystratton": "https://www.thesmackdownhotel.com/images/wrestling/wrestlers/full-body/tiffany-stratton.png",
+  "chelseagreen": "https://www.thesmackdownhotel.com/images/wrestling/wrestlers/full-body/chelsea-green.png",
+  "ethanpage": "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/06/EthanPage_05282024br_2744_Profile--f52a0c7ad78f93fab6e658462a4ea19e.png",
+  "chadgable": "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/Chad_06292026ca_091_PROFILE_0.png",
+  "finnbalor": "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/Finn_07102026MM_25382_Profile.png",
+  "gunther": "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/02/GUNTHER_07122025gd_0142_Profile.png",
+  "sethrollins": "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/SETH_ROLLINS_04132026sb_0095_Profile.png",
+  "carmelohayes": "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/03/Carmelloa_Hayes_PROFILE--2c2e9e70fa9d98012fd6f4b976dfc347.png",
+  "cruzmontana": "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/08/CruzMontana_PROFILE.png"
+};
+function rosterPhoto(name,federation){
+ // Ritratto specifico per la gimmick The Demon; non modifica Finn Balor nel roster.
+ if(['thedemonfinnbalor','demonfinnbalor','finnbalorthedemon'].includes(normalizeName(name))) {
+   return 'https://www.wwe.com/f/styles/gallery_img_l/public/2026/04/125_WM42_04192026CM_65496.jpg';
+ }
+ const alias=name;
+ const fed=normalizeName(federation)==='nxt'?'wwe':normalizeName(federation);
+ const entries=typeof rosterEntries!=='undefined'&&Array.isArray(rosterEntries)?rosterEntries:[];
+ const athlete=entries.find(a=>normalizeName(a.name)===normalizeName(alias)&&normalizeName(a.federation)===fed);
+ return (fed==='wwe' ? url(initialWwePortraits[normalizeName(alias)]) : null) || url(athlete?.photo);
+}
+function portrait(name,e){
+ const photo=rosterPhoto(name,e.federation);
+ if(!photo)return fallbackPhoto(name==='Partner misterioso'?'?':name);
+ const img=el('img','photo');img.src=photo;img.alt=name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.replaceWith(fallbackPhoto(name));return img;
+}
+function isPerth(e){return String(e.name).toLowerCase().includes('wrestlepalooza')&&String(e.name).toLowerCase().includes('perth')&&String(e.starts_at).startsWith('2026-12-12');}
+function optionPortrait(o,e){
+ const wrap=el('div','portrait-wrap');
+ const members=isPerth(e)&&o.wrestler_name==='Seth Rollins & Mystery Partner'?['Seth Rollins','Partner misterioso']:isPerth(e)&&o.wrestler_name==='The 946'?['Carmelo Hayes','Cruz Montana']:null;
+ if(members){wrap.classList.add('team-portraits');for(const name of members){const member=el('div','team-member');member.append(portrait(name,e),el('span','team-name',name));wrap.append(member);}}else wrap.append(portrait(o.wrestler_name,e));return wrap;
+}
 function eventCard(e){
  const card=el('section','event');card.id='event-'+e.id;
  const head=el('div','eventhead'), art=el('div'), poster=el('div','poster','PLE');art.append(poster);
  const source=url(e.poster_source_url), pic=url(e.poster_url);
  if(pic&&source&&e.poster_credit){const image=el('img');image.src=pic;image.alt='Locandina di '+e.name;image.loading='lazy';image.referrerPolicy='no-referrer';const credit=el('p','credit',e.poster_credit+' · ');const link=el('a','','Fonte locandina');link.href=source;link.target='_blank';link.rel='noopener noreferrer';credit.append(link);image.onerror=()=>{poster.textContent='PLE';credit.hidden=true;};poster.replaceChildren(image);art.append(credit);}
+ if(isPerth(e)){if(!(pic&&source&&e.poster_credit))poster.textContent='WRESTLEPALOOZA: PERTH';const link=externalLink('Vedi la locandina su NZPWI','https://www.nzpwi.co.nz/wwe-wrestlepalooza-2026-weekend/');link.className='credit';art.append(link);}
  const info=el('div');info.append(el('div','kicker',e.federation),el('h2','',e.name),el('div','muted',dateFmt.format(new Date(e.starts_at))+' · ora italiana'+(e.venue?' · '+e.venue:'')));
  const timer=el('div','timer');timer.dataset.event=e.id;info.append(timer,el('div','muted','Chiusura: '+dateFmt.format(new Date(e.voting_closes_at))));head.append(art,info);card.append(head);
  if(!(e.matches||[]).length)card.append(el('p','notice','Match non ancora inseriti.'));
@@ -61,8 +103,12 @@ function eventCard(e){
   for(const [optionIndex,o] of (m.options||[]).entries()){
    if((m.options||[]).length===2&&optionIndex===1){const vs=el('span','versus','VS');vs.setAttribute('aria-hidden','true');opts.append(vs);}
    const chosen=m.my_vote===o.id;const item=el('div','option'+(chosen?' selected':'')+(o.is_winner?' winner':''));
-   // Le foto degli atleti sono visualizzate solo se inserite dalla redazione con diritti verificati.
-   const photo=url(o.photo_url);if(photo){const img=el('img','photo');img.src=photo;img.alt=o.wrestler_name;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.replaceWith(fallbackPhoto(o.wrestler_name));item.append(img);}else item.append(fallbackPhoto(o.wrestler_name));
+   // Usa la selezione di ritratti senza cintura, condivisa con il roster tramite la patch.
+   item.append(optionPortrait(o,e));
+   if(['thedemonfinnbalor','demonfinnbalor','finnbalorthedemon'].includes(normalizeName(o.wrestler_name))) {
+     const credit=externalLink('Foto: WWE · WrestleMania 42','https://www.wwe.com/shows/wrestlemania/sunday-2026/balor-vs-mysterio-wrestlemania-sunday-2026');
+     credit.className='credit';item.append(credit);
+   }
    const pct=Math.min(100,Math.max(0,Number(o.percentage)||0));const bar=el('div','track');const fill=el('span');fill.style.width=pct+'%';bar.append(fill);
    item.append(el('strong','',o.wrestler_name),el('div','percent',pct.toLocaleString('it-IT',{maximumFractionDigits:1})+'%'),bar,el('div','muted',Number(o.votes||0)+' voti'));
    if(o.is_winner)item.append(el('div','winner-label','VINCITORE UFFICIALE'));
