@@ -1,0 +1,173 @@
+name: HEELSHOOT - Recupero foto roster (manuale)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fotografie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dipendenze
+        run: python -m pip install requests beautifulsoup4
+      - name: Cerca immagini ufficiali e prepara il file da verificare
+        run: |
+          python - <<'PYTHON'
+          import concurrent.futures as cf
+          import json, re, subprocess, unicodedata, time
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit
+          import requests
+          from bs4 import BeautifulSoup
+          
+          ROOT=Path.cwd()
+          SOURCE=ROOT/'roster-data.js'
+          OUT=ROOT/'roster-foto-output'
+          OUT.mkdir(exist_ok=True)
+          ARRAYS=['rawRoster','smackdownRoster','nxtRoster','aewRoster','aaaRoster']
+          text=SOURCE.read_text(encoding='utf-8')
+          arrays=json.loads(subprocess.check_output(['node','-e',text+'\nconsole.log(JSON.stringify(['+','.join(ARRAYS)+']));'],text=True))
+          HEADERS={'User-Agent':'Mozilla/5.0 (compatible; HEELSHOOT-Roster-Review/1.0)','Accept':'text/html,application/xhtml+xml,*/*;q=0.8'}
+          WWE='https://www.wwe.com/superstars'
+          AEW='https://www.allelitewrestling.com/roster'
+          WWE_BASE='https://www.wwe.com/f/styles/talent_champion_lg/public/'
+          
+          def norm(s):
+              s=unicodedata.normalize('NFKD',s or '').lower()
+              return ''.join(c for c in s if c.isalnum())
+          
+          def allowed_page(u,brand):
+              p=urlsplit(u); host=p.hostname or ''
+              return p.scheme=='https' and (host in ('wwe.com','www.wwe.com') if brand=='WWE' else host in ('allelitewrestling.com','www.allelitewrestling.com'))
+          
+          def allowed_image(u):
+              p=urlsplit(u); h=p.hostname or ''
+              return p.scheme=='https' and (h in ('wwe.com','www.wwe.com','allelitewrestling.com','www.allelitewrestling.com','static.wixstatic.com','images.wixstatic.com') or h.endswith('.wwe.com') or h.endswith('.allelitewrestling.com') or h.endswith('.cloudfront.net'))
+          
+          def soup_at(u,brand):
+              try:
+                  r=requests.get(u,headers=HEADERS,timeout=22)
+                  r.raise_for_status()
+                  if not allowed_page(r.url,brand): return None
+                  return BeautifulSoup(r.text,'html.parser')
+              except requests.RequestException as e:
+                  print('Pagina non disponibile:',u,str(e),flush=True); return None
+          
+          def img_urls(img,base):
+              values=[]
+              for key in ('data-src','data-lazy-src','src','data-srcset','srcset'):
+                  val=img.get(key,'')
+                  if not val: continue
+                  if 'srcset' in key:
+                      vals=[x.strip().split()[0] for x in val.split(',') if x.strip()]
+                      values.extend(reversed(vals))
+                  else: values.append(val)
+              results=[]
+              for v in values:
+                  u=urljoin(base,v)
+                  if allowed_image(u) and not re.search(r'placeholder|blank\.|logo\.|championship[-_]|belt[-_]',u,re.I) and u not in results:
+                      results.append(u)
+              return results
+          
+          def labels(name):
+              return {norm(name),norm(name+' Headshot'),norm(name+' Profile'),norm(name+' Portrait')}
+          
+          def valid_image(url):
+              try:
+                  with requests.get(url,headers={**HEADERS,'Accept':'image/*'},stream=True,timeout=14) as r:
+                      return r.status_code==200 and r.headers.get('Content-Type','').lower().startswith('image/') and bool(next(r.iter_content(64),b''))
+              except requests.RequestException: return False
+          
+          # Build exact name indexes from links published by the federations; no URL guessed from a wrestler's name.
+          indexes={'WWE':{},'AEW':{}}
+          brand_names={'WWE':{n for i in [0,1,2,4] for n,_,_ in arrays[i]},'AEW':{n for n,_,_ in arrays[3]}}
+          for brand,names in brand_names.items():
+              exact={norm(n):n for n in names}
+              # Differences in punctuation/accent are handled by norm; real aliases are explicit.
+              if brand=='WWE':
+                  for alias,canonical in [('El Hijo del Vikingo','Hijo del Vikingo'),('Flamma','Flammer'),('Maravilla','Lady Maravilla'),('Mr Iguana','Mr. Iguana')]:
+                      if canonical in names: exact[norm(alias)]=canonical
+              for p in (range(16) if brand=='WWE' else range(1)):
+                  url=(WWE if p==0 else WWE+'?page='+str(p)) if brand=='WWE' else AEW
+                  soup=soup_at(url,brand)
+                  if soup is None: continue
+                  for a in soup.select('a[href]'):
+                      link=urljoin(url,a['href']); path=urlsplit(link).path.rstrip('/')
+                      if not allowed_page(link,brand): continue
+                      if brand=='WWE' and not re.fullmatch(r'/superstars/[^/]+',path): continue
+                      if brand=='AEW' and not re.fullmatch(r'/(?:roster|mens-roster|womens-roster)/[^/]+',path): continue
+                      text_label=' '.join(a.stripped_strings)
+                      n=exact.get(norm(text_label))
+                      if not n:
+                          for img in a.select('img[alt]'):
+                              alt=img.get('alt','')
+                              for suffix in (' Headshot',' Profile',' Portrait'):
+                                  if alt.lower().endswith(suffix.lower()): alt=alt[:-len(suffix)]
+                              n=exact.get(norm(alt))
+                              if n: break
+                      if not n: continue
+                      candidates=[]
+                      for img in a.select('img'):
+                          alt=img.get('alt','')
+                          if norm(alt) in labels(n) or (not alt and len(a.select('img'))==1 and norm(text_label)==norm(n)):
+                              candidates.extend(img_urls(img,url))
+                      old=indexes[brand].get(n)
+                      if old:
+                          old[1].extend(x for x in candidates if x not in old[1])
+                      else: indexes[brand][n]=[link,candidates]
+                  if brand=='WWE': time.sleep(.25)
+              print(brand,'nomi collegati:',len(indexes[brand]),'su',len(names),flush=True)
+          
+          def find_photo(task):
+              i,j,name,status,old=task
+              brand='AEW' if i==3 else 'WWE'
+              current=old if old.startswith('https://') else WWE_BASE+old if old else ''
+              # Do not silently replace working, previously chosen images.
+              if current and valid_image(current): return i,j,old,'MANTENUTA','',current
+              record=indexes[brand].get(name)
+              if not record: return i,j,old,'DA VERIFICARE: profilo non trovato','',''
+              page,candidates=record
+              soup=soup_at(page,brand)
+              if soup:
+                  for img in soup.select('img[alt]'):
+                      if norm(img.get('alt','')) in labels(name):
+                          candidates.extend(img_urls(img,page))
+              # Prefer an explicit no-title/headshot image when the publisher offers one.
+              candidates=sorted(dict.fromkeys(candidates),key=lambda u:0 if re.search(r'headshot|notitle|no[-_]title',u,re.I) else 1)
+              for url in candidates:
+                  if valid_image(url): return i,j,url,'NUOVA: controllare ritratto, cintura e diritti',page,url
+              return i,j,old,'DA VERIFICARE: nessuna immagine accessibile',page,''
+          
+          tasks=[(i,j,n,s,p) for i,a in enumerate(arrays) for j,(n,s,p) in enumerate(a)]
+          report=['# HEELSHOOT — controllo fotografie','', 'Le immagini nuove sono proposte da verificare visivamente e per i diritti. Nessuna pubblicazione automatica. Gli stati e i nomi restano invariati.','', '| Roster | Atleta | Esito | Fonte | Immagine |','|---|---|---|---|---|']
+          counts={'new':0,'kept':0,'missing':0}
+          with cf.ThreadPoolExecutor(max_workers=5) as pool:
+              for i,j,photo,status,page,url in pool.map(find_photo,tasks):
+                  name=arrays[i][j][0]
+                  arrays[i][j][2]=photo
+                  counts['new' if status.startswith('NUOVA') else 'kept' if status=='MANTENUTA' else 'missing']+=1
+                  report.append('| '+' | '.join([ARRAYS[i],name,status,f'[Profilo]({page})' if page else '—',f'[Foto]({url})' if url else '—'])+' |')
+          for key,data in zip(ARRAYS,arrays):
+              pattern=r'const\s+'+re.escape(key)+r'\s*=\s*\[[\s\S]*?\];'
+              replacement='const '+key+' = '+json.dumps(data,ensure_ascii=False,indent=2)+';'
+              text,n=re.subn(pattern,lambda m:replacement,text,count=1)
+              if n!=1: raise RuntimeError('Array non trovato: '+key)
+          (OUT/'roster-data.js').write_text(text,encoding='utf-8')
+          (OUT/'roster-data.txt').write_text(text,encoding='utf-8')
+          subprocess.run(['node','--check',str(OUT/'roster-data.js')],check=True)
+          report[3:3]=[f'Nuove proposte: {counts["new"]} · mantenute: {counts["kept"]} · da verificare: {counts["missing"]}', '']
+          (OUT/'report-foto.md').write_text('\n'.join(report),encoding='utf-8')
+          print(counts,flush=True)
+          PYTHON
+      - name: Scarica il roster proposto e il report
+        uses: actions/upload-artifact@v4
+        with:
+          name: heelshoot-roster-foto
+          path: roster-foto-output/
