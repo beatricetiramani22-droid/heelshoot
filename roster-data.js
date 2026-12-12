@@ -1,4 +1,3 @@
-
 // HEELSHOOT — elenco condiviso tra roster e profili.
 const wweImage =
   "https://www.wwe.com/f/styles/talent_champion_lg/public/";
@@ -928,7 +927,10 @@ const aewRoster = [
     "https://www.allelitewrestling.com/imgproxy/UIjfokmbjeWdtpEunT9x2R0I7Doh_XJZclEA2YrreVQ/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMTgvYzkxODIzMDItNjQ1NC00MWIxLTlmZmMtNmI3ZGE2MDY3NDgwLmpwZw.jpg"
   ],
   [
- ["Britt Baker D.M.D","unknown","https://www.allelitewrestling.com/imgproxy/bdQpb218zQBBfEpv54YumN0MkIjx7YUv6VQWPz4vamU/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDgvMjEvZDk0YTQ5MzQtNzc1NS00NmQxLTllOWUtN2VmMzZhMDk0ZWI5LmpwZw.jpg"]
+    "Britt Baker D.M.D",
+    "unknown",
+    ""
+  ],
   [
     "Brody King",
     "unknown",
@@ -1424,8 +1426,6 @@ const aewRoster = [
     "unknown",
     "https://www.allelitewrestling.com/imgproxy/y9rG6Zp937VObdzribLRGvteOHy5-0bDTC6YshiDH78/rs:fit:3000:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMTEvMTkvODUzNDNlYTktNDQ4Yi00ODlhLTg2YjgtYmE5NjQ1MzQyNjE3LmpwZw.jpg"
   ],
-  [
-    
   [
     "Penelope Ford",
     "unknown",
