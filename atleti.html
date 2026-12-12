@@ -478,6 +478,8 @@ footer strong {color:var(--white)}
 .athlete-photo img{object-fit:cover;object-position:center 15%}
 .athlete-grid{grid-template-columns:repeat(auto-fill,minmax(115px,140px))}
 @media(max-width:600px){.athlete-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}
+
+.roster-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.roster-tab[aria-pressed=true]{background:#b91d28;border-color:#e3222b}.roster-more{display:block;margin:20px auto}.roster-summary{color:#ccc;font-size:12px}.athlete-photo img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
 </style>
 </head>
 
@@ -1031,6 +1033,7 @@ function renderAll() {
 }
 
 async function loadNews() {
+  if(route==='atleti' && !$('search-dialog').open) return;
   const sequence = ++loadSequence;
 
   try {
@@ -1400,11 +1403,36 @@ $('menu-button').onclick=()=>{const nav=$('main-nav');nav.hidden=!nav.hidden;$('
 $('back-top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 window.addEventListener('scroll',()=>{$('back-top').hidden=window.scrollY<350;},{passive:true});
 function linkTo(label,url){const a=element('a','btn secondary',label);a.href=url;return a;}
-function athleteCard(a){const card=element('a','mini-athlete');card.href='atleta.html?id='+encodeURIComponent(a.id);const photo=element('div','athlete-photo');const fallback=()=>photo.replaceChildren(element('span','',a.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('')));const localPortraits={'sami-zayn':'sami-zayn','kevin-owens':'kevin-owens','chelsea-green':'chelsea-green','tiffany-stratton':'tiffany-stratton'};const stem=a.federation==='WWE'?localPortraits[a.id]:null;const paths=[...(stem?['png','jpg','jpeg','webp'].map(ext=>'./'+stem+'.'+ext):[]),...(safeUrl(a.photo)?[a.photo]:[])];if(paths.length){const img=element('img');img.alt=a.name;img.loading='lazy';img.referrerPolicy='no-referrer';let i=0;const next=()=>{if(i>=paths.length){img.onerror=null;fallback();return;}img.src=paths[i++];};img.onerror=next;photo.append(img);next();}else fallback();card.append(photo,element('strong','',a.name),element('small','news-date',a.federation+' · '+a.roster),element('small','status '+a.status,({active:'Attivo',injured:'Infortunato',inactive:'Inattivo',unknown:'Stato da verificare'})[a.status]||'Stato da verificare'));return card;}
-function renderRoster(){const board=$('roster-board');board.replaceChildren();if(isHome)return;const q=norm($('roster-search').value);for(const section of rosterSections){if(isFed&&section.federation.toLowerCase()!==selectedFed)continue;const list=rosterEntries.filter(x=>x.federation===section.federation&&x.roster===section.roster&&norm(x.name).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'it'));if(q&&!list.length)continue;const block=element('section','roster-section');block.append(element('h3','',section.federation===section.roster?section.federation:section.federation+' · '+section.roster));const source=linkTo('Fonte roster',section.source);source.target='_blank';source.rel='noopener noreferrer';block.append(source);const grid=element('div','athlete-grid');for(const a of list)grid.append(athleteCard(a));block.append(grid);if(!list.length)block.append(element('p','notice','Roster non ancora inserito.'));board.append(block);}}
-$('roster-search').oninput=renderRoster;
+function athleteCard(a){const card=element('a','mini-athlete');card.href='atleta.html?id='+encodeURIComponent(a.id);const photo=element('div','athlete-photo');const fallback=()=>photo.replaceChildren(element('span','',a.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('')));const localPortraits={'sami-zayn':'sami-zayn','kevin-owens':'kevin-owens','chelsea-green':'chelsea-green','tiffany-stratton':'tiffany-stratton'};const stem=a.federation==='WWE'?localPortraits[a.id]:null;const paths=[...(stem?['png','jpg','jpeg','webp'].map(ext=>'./'+stem+'.'+ext):[]),...(safeUrl(a.photo)?[a.photo]:[])];if(paths.length){const img=element('img');img.alt=a.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';let i=0;const next=()=>{if(i>=paths.length){img.onerror=null;fallback();return;}img.src=paths[i++];};img.onerror=next;photo.append(img);next();}else fallback();card.append(photo,element('strong','',a.name),element('small','news-date',a.federation+' · '+a.roster),element('small','status '+a.status,({active:'Attivo',injured:'Infortunato',inactive:'Inattivo',unknown:'Stato da verificare'})[a.status]||'Stato da verificare'));return card;}
+const rosterPageSize=24;
+let selectedRoster='RAW';
+let rosterLimit=rosterPageSize;
+function renderRoster(){
+ const board=$('roster-board');board.replaceChildren();if(isHome)return;
+ const q=norm($('roster-search').value.trim());
+ const sections=rosterSections.filter(s=>!isFed||s.federation.toLowerCase()===selectedFed);
+ if(!sections.some(s=>s.roster===selectedRoster))selectedRoster=sections[0]?.roster||'';
+ const tabs=element('div','roster-tabs');
+ for(const section of sections){
+  const btn=element('button','btn secondary roster-tab',section.roster);
+  btn.type='button';btn.setAttribute('aria-pressed',String(!q&&selectedRoster===section.roster));
+  btn.onclick=()=>{selectedRoster=section.roster;$('roster-search').value='';rosterLimit=rosterPageSize;renderRoster();};tabs.append(btn);
+ }
+ board.append(tabs);
+ const available=new Set(sections.map(s=>s.federation+'|'+s.roster));
+ const list=rosterEntries.filter(x=>available.has(x.federation+'|'+x.roster)&&(q?norm(x.name).includes(q):x.roster===selectedRoster)).sort((a,b)=>a.name.localeCompare(b.name,'it'));
+ const block=element('section','roster-section');
+ block.append(element('h3','',q?'Risultati della ricerca':selectedRoster));
+ if(!q){const section=sections.find(s=>s.roster===selectedRoster);if(section){const source=linkTo('Fonte roster',section.source);source.target='_blank';source.rel='noopener noreferrer';block.append(source);}}
+ const summary=element('p','roster-summary',Math.min(rosterLimit,list.length)+' di '+list.length+' atleti');block.append(summary);
+ const grid=element('div','athlete-grid');for(const a of list.slice(0,rosterLimit))grid.append(athleteCard(a));block.append(grid);
+ if(!list.length)block.append(element('p','notice',q?'Nessun atleta trovato.':'Roster non ancora inserito.'));
+ if(list.length>rosterLimit){const more=element('button','btn secondary roster-more','Carica altri atleti');more.type='button';more.onclick=()=>{const old=rosterLimit;rosterLimit+=rosterPageSize;for(const a of list.slice(old,rosterLimit))grid.append(athleteCard(a));summary.textContent=Math.min(rosterLimit,list.length)+' di '+list.length+' atleti';if(rosterLimit>=list.length)more.remove();};block.append(more);}
+ board.append(block);
+}
+$('roster-search').oninput=()=>{rosterLimit=rosterPageSize;renderRoster();};
 function renderGlobal(){const query=norm($('global-query').value.trim());const root=$('global-results');root.replaceChildren();if(!query){$('global-count').textContent='Cerca tra notizie e schede atleti.';return;}const foundAthletes=rosterEntries.filter(a=>norm([a.name,a.federation,a.roster].join(' ')).includes(query));const foundNews=articles.filter(a=>norm([a.title,a.summary,a.content,federationName(a)].join(' ')).includes(query));$('global-count').textContent=foundNews.length+' articoli · '+foundAthletes.length+' schede atleti';root.append(element('h3','','Atleti'));const grid=element('div','athlete-grid');for(const a of foundAthletes)grid.append(athleteCard(a));root.append(grid);root.append(element('h3','','Articoli'));for(const a of foundNews){const b=element('button','search-result',a.title);b.onclick=()=>{$('search-dialog').close();openArticle(a.id);};root.append(b);}}
-$('global-search-button').onclick=()=>{$('search-dialog').showModal();$('global-query').focus();renderGlobal();};$('close-search').onclick=()=>$('search-dialog').close();$('global-query').oninput=renderGlobal;
+$('global-search-button').onclick=()=>{$('search-dialog').showModal();$('global-query').focus();renderGlobal();if(route==='atleti'&&!articles.length&&db)loadNews();};$('close-search').onclick=()=>$('search-dialog').close();$('global-query').oninput=renderGlobal;
 let eventsData=initialEvents,resultsData=initialResults;
 let dataOrigin='Dati iniziali verificati il 9 dicembre 2026; aggiornamento manuale.';
 const dateKey=(date,tz='Europe/Rome')=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(date));const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
@@ -1437,7 +1465,7 @@ async function loadPleHome(){
     }
   }catch(e){$("ple-home-status").textContent="PRONOSTICI";$("ple-home-date").textContent="Apri la pagina dei pronostici";console.warn("Pronostici:",e);}
 }
-setupRoute();renderRoster();renderCalendar();renderResults();loadSchedules();loadPleHome();
+setupRoute();renderRoster();if(route!=='atleti'){renderCalendar();renderResults();loadSchedules();loadPleHome();}
 if(isHome) setInterval(()=>{if(!document.hidden)loadPleHome();},60000);
 
 </script>
